@@ -6,4 +6,6 @@ backend/.env
 backend/.env.example
 backend/ venv
 backend/ venv311
-*.db
+*.db__pycache__/
+*.pyc
+edge/jetson/models/*.engine
