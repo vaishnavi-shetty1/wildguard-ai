@@ -117,24 +117,24 @@ useEffect(() => {
 
   const getRoleColor = () => {
     if (!currentUser) {
-      return "text-slate-400";
+      return "text-slate-600";
     }
 
     switch (currentUser.role) {
       case "admin":
-        return "text-purple-400";
+        return "text-purple-600";
 
       case "operator":
-        return "text-emerald-400";
+        return "text-emerald-600";
 
       case "landowner":
-        return "text-amber-400";
+        return "text-amber-600";
 
       case "village_head":
-        return "text-blue-400";
+        return "text-blue-600";
 
       default:
-        return "text-emerald-400";
+        return "text-emerald-600";
     }
   };
 
@@ -317,7 +317,7 @@ useEffect(() => {
   return (
     <header
       id="main_header"
-      className="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 px-3 py-2.5 backdrop-blur-md sm:px-4 md:px-6"
+      className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 px-3 py-2.5 backdrop-blur-md sm:px-4 md:px-6"
     >
 
       <div className="mx-auto flex max-w-350 flex-col gap-3">
@@ -336,7 +336,7 @@ useEffect(() => {
             className="flex cursor-pointer items-center gap-2 border-0 bg-transparent text-left"
           >
 
-            <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-1.5 text-emerald-400 shadow-md shadow-emerald-950/20">
+            <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-1.5 text-emerald-600 shadow-md shadow-emerald-950/20">
 
               <Shield
                 className="h-6 w-6"
@@ -347,17 +347,17 @@ useEffect(() => {
 
             <div>
 
-              <h1 className="flex items-center gap-1.5 text-base font-semibold tracking-tight text-slate-100 sm:text-lg">
+              <h1 className="flex items-center gap-1.5 text-base font-semibold tracking-tight text-slate-900 sm:text-lg">
 
                 WildGuard
 
-                <span className="text-emerald-400">
+                <span className="text-emerald-600">
                   AI
                 </span>
 
               </h1>
 
-              <span className="hidden text-[12px] text-slate-500 sm:block">
+              <span className="hidden text-xs text-slate-600 sm:block">
                 Wildlife monitoring for protected areas
               </span>
 
@@ -375,7 +375,7 @@ useEffect(() => {
 
               <span className="size-1.5 rounded-full bg-emerald-400" />
 
-              <span className="text-[13px] text-slate-400">
+              <span className="text-sm text-slate-600">
                 Connected
               </span>
 
@@ -389,13 +389,13 @@ useEffect(() => {
                 onClick={
                   onOpenNotifications
                 }
-                className="relative grid size-9 cursor-pointer place-items-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:bg-slate-800 hover:text-slate-100 md:hidden"
+                className="relative grid size-9 cursor-pointer place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 md:hidden"
               >
 
                 <Bell size={16} />
 
                 {unreadCount > 0 && (
-                  <span className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-red-500 text-[11px] font-semibold leading-none text-white">
+                  <span className="absolute -right-1.5 -top-1.5 grid size-5.5 place-items-center rounded-full bg-red-500 text-2xs font-semibold leading-none text-white">
                     {unreadCount}
                   </span>
                 )}
@@ -413,7 +413,7 @@ useEffect(() => {
                     (value) => !value
                   )
                 }
-                className="flex size-9 cursor-pointer items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-sm font-semibold text-emerald-400 md:hidden"
+                className="flex size-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-sm font-semibold text-emerald-600 md:hidden"
               >
                 {userInitial}
               </button>
@@ -429,7 +429,7 @@ useEffect(() => {
 
           {/* NAV */}
 
-          <nav className="flex max-w-full gap-1 overflow-x-auto rounded-lg border border-slate-800/80 bg-slate-900 p-1 scrollbar-none">
+          <nav className="flex max-w-full gap-1 overflow-x-auto rounded-lg border border-slate-200/80 bg-slate-50 p-1 scrollbar-none">
 
             {tabs.map((tab) => {
 
@@ -447,10 +447,10 @@ useEffect(() => {
                       tab.id
                     )
                   }
-                  className={`relative shrink-0 cursor-pointer rounded-md px-3 py-1.5 text-[13px] font-medium transition-all duration-150 sm:text-xs ${
+                  className={`relative shrink-0 cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-all duration-150 sm:text-xs ${
                     isActive
-                      ? "font-semibold text-slate-100"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "font-semibold text-slate-900"
+                      : "text-slate-600 hover:text-slate-800"
                   }`}
                 >
 
@@ -459,7 +459,7 @@ useEffect(() => {
                   {isActive && (
                     <motion.div
                       layoutId="activeTabIndicator"
-                      className="absolute inset-0 -z-10 rounded-md border border-slate-700/50 bg-slate-800"
+                      className="absolute inset-0 -z-10 rounded-md border border-slate-300/50 bg-slate-200"
                       transition={{
                         type: "spring",
                         stiffness: 380,
@@ -482,11 +482,11 @@ useEffect(() => {
 
             <div className="hidden flex-col items-end text-right xl:flex">
 
-              <span className="text-[12px] text-slate-500">
+              <span className="text-xs text-slate-600">
                 Local time
               </span>
 
-              <span className="text-[13px] font-medium tabular-nums text-slate-300">
+              <span className="text-sm font-medium tabular-nums text-slate-700">
                 {time || "—"}
               </span>
 
@@ -498,14 +498,14 @@ useEffect(() => {
                 {/* LOCATION */}
 
                 {currentUser.locationName && (
-                  <div className="hidden items-center gap-1.5 border-l border-slate-800 pl-3 lg:flex">
+                  <div className="hidden items-center gap-1.5 border-l border-slate-200 pl-3 lg:flex">
 
                     <MapPin
                       size={13}
-                      className="text-slate-500"
+                      className="text-slate-600"
                     />
 
-                    <span className="max-w-42.5 truncate text-[13px] text-slate-400">
+                    <span className="max-w-42.5 truncate text-sm text-slate-600">
                       {
                         currentUser.locationName
                       }
@@ -521,14 +521,14 @@ useEffect(() => {
                   onClick={
                     onOpenNotifications
                   }
-                  className="relative grid size-9 cursor-pointer place-items-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:bg-slate-800 hover:text-slate-100"
+                  className="relative grid size-9 cursor-pointer place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
                   title="System Alerts"
                 >
 
                   <Bell size={15} />
 
                   {unreadCount > 0 && (
-                    <span className="absolute -right-1.5 -top-1.5 grid size-5 animate-pulse place-items-center rounded-full bg-red-500 text-[11px] font-semibold leading-none text-white">
+                    <span className="absolute -right-1.5 -top-1.5 grid size-5.5 animate-pulse place-items-center rounded-full bg-red-500 text-2xs font-semibold leading-none text-white">
                       {unreadCount}
                     </span>
                   )}
@@ -547,13 +547,13 @@ useEffect(() => {
                           !value
                       )
                     }
-                    className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-left transition-all hover:bg-slate-800"
+                    className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-left transition-all hover:bg-slate-100"
                   >
 
                     {/* AVATAR */}
 
                     <div
-                      className={`grid size-7 place-items-center rounded-full border bg-white/5 text-xs font-semibold ${getRoleColor()} border-current/20`}
+                      className={`grid size-7 place-items-center rounded-full border bg-slate-50 text-xs font-semibold ${getRoleColor()} border-current/20`}
                     >
                       {userInitial}
                     </div>
@@ -562,14 +562,14 @@ useEffect(() => {
 
                     <div className="hidden max-w-30 sm:block">
 
-                      <p className="truncate text-[14px] font-semibold leading-tight text-slate-200">
+                      <p className="truncate text-sm font-semibold leading-tight text-slate-800">
                         {
                           currentUser.username
                         }
                       </p>
 
                       <p
-                        className={`truncate text-[11px] ${getRoleColor()}`}
+                        className={`truncate text-2xs ${getRoleColor()}`}
                       >
                         {getRoleName()}
                       </p>
@@ -578,7 +578,7 @@ useEffect(() => {
 
                     <ChevronDown
                       size={13}
-                      className={`text-slate-500 transition-transform ${
+                      className={`text-slate-600 transition-transform ${
                         showProfileMenu
                           ? "rotate-180"
                           : ""
@@ -625,31 +625,31 @@ useEffect(() => {
                           transition={{
                             duration: 0.15,
                           }}
-                          className="absolute right-0 top-11 z-50 w-64 overflow-hidden rounded-xl border border-slate-800 bg-slate-900 shadow-2xl shadow-black/40"
+                          className="absolute right-0 top-11 z-50 w-64 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-2xl shadow-black/40"
                         >
 
                           {/* USER DETAILS */}
 
-                          <div className="border-b border-slate-800 p-3">
+                          <div className="border-b border-slate-200 p-3">
 
                             <div className="mb-3 flex items-center gap-2.5">
 
                               <div
-                                className={`grid size-9 place-items-center rounded-full border bg-white/5 font-semibold ${getRoleColor()} border-current/20`}
+                                className={`grid size-9 place-items-center rounded-full border bg-slate-50 font-semibold ${getRoleColor()} border-current/20`}
                               >
                                 {userInitial}
                               </div>
 
                               <div className="min-w-0">
 
-                                <p className="truncate text-xs font-semibold text-slate-100">
+                                <p className="truncate text-xs font-semibold text-slate-900">
                                   {
                                     currentUser.username
                                   }
                                 </p>
 
                                 <p
-                                  className={`text-[12px] ${getRoleColor()}`}
+                                  className={`text-xs ${getRoleColor()}`}
                                 >
                                   {
                                     getRoleName()
@@ -664,11 +664,11 @@ useEffect(() => {
 
                               <div>
 
-                                <p className="text-[12px] text-slate-500">
+                                <p className="text-xs text-slate-600">
                                   Email
                                 </p>
 
-                                <p className="truncate text-[13px] text-slate-300">
+                                <p className="truncate text-sm text-slate-700">
                                   {
                                     currentUser.email
                                   }
@@ -679,11 +679,11 @@ useEffect(() => {
                               {currentUser.phone && (
                                 <div>
 
-                                  <p className="text-[12px] text-slate-500">
+                                  <p className="text-xs text-slate-600">
                                     Mobile
                                   </p>
 
-                                  <p className="text-[13px] text-slate-300">
+                                  <p className="text-sm text-slate-700">
                                     {
                                       currentUser.phone
                                     }
@@ -695,11 +695,11 @@ useEffect(() => {
                               {currentUser.locationName && (
                                 <div>
 
-                                  <p className="text-[12px] text-slate-500">
+                                  <p className="text-xs text-slate-600">
                                     Location
                                   </p>
 
-                                  <p className="truncate text-[13px] text-slate-300">
+                                  <p className="truncate text-sm text-slate-700">
                                     {
                                       currentUser.locationName
                                     }
@@ -721,7 +721,7 @@ useEffect(() => {
                               onClick={
                                 handleLogout
                               }
-                              className="mt-1 flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2.5 text-left text-xs font-medium text-red-400 transition hover:bg-red-500/10"
+                              className="mt-1 flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2.5 text-left text-xs font-medium text-red-600 transition hover:bg-red-500/10"
                             >
 
                               <LogOut
@@ -768,26 +768,26 @@ useEffect(() => {
         {/* MOBILE USER INFORMATION */}
 
         {currentUser && (
-          <div className="flex items-center justify-between border-t border-slate-900 pt-2 md:hidden">
+          <div className="flex items-center justify-between border-t border-slate-100 pt-2 md:hidden">
 
             <div className="flex min-w-0 items-center gap-2">
 
               <div
-                className={`grid size-8 shrink-0 place-items-center rounded-full border bg-white/5 text-[13px] font-semibold ${getRoleColor()} border-current/20`}
+                className={`grid size-8 shrink-0 place-items-center rounded-full border bg-slate-50 text-sm font-semibold ${getRoleColor()} border-current/20`}
               >
                 {userInitial}
               </div>
 
               <div className="min-w-0">
 
-                <p className="truncate text-[13px] font-semibold text-slate-200">
+                <p className="truncate text-sm font-semibold text-slate-800">
                   {
                     currentUser.username
                   }
                 </p>
 
                 <p
-                  className={`text-[11px] ${getRoleColor()}`}
+                  className={`text-2xs ${getRoleColor()}`}
                 >
                   {getRoleName()}
                 </p>
@@ -798,7 +798,7 @@ useEffect(() => {
 
             <div className="flex items-center gap-2">
 
-              <span className="text-[11px] tabular-nums text-slate-500">
+              <span className="text-2xs tabular-nums text-slate-600">
                 {time}
               </span>
 
@@ -807,7 +807,7 @@ useEffect(() => {
                 onClick={
                   handleLogout
                 }
-                className="grid size-7 cursor-pointer place-items-center rounded-lg border border-slate-800 bg-slate-900 text-red-400 hover:bg-red-500/10"
+                className="grid size-7 cursor-pointer place-items-center rounded-lg border border-slate-200 bg-slate-50 text-red-600 hover:bg-red-500/10"
                 title="Logout"
               >
                 <LogOut size={13} />

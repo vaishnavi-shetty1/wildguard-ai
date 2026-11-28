@@ -423,12 +423,12 @@ const HomePage = () => {
   //loading screen
   if (!currentUser) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#061418]">
+      <div className="grid min-h-screen place-items-center bg-slate-50">
         <div className="flex flex-col items-center gap-4">
-          <div className="grid size-14 animate-pulse place-items-center rounded-2xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
+          <div className="grid size-14 animate-pulse place-items-center rounded-2xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-600">
             <ShieldAlert size={28}/>
           </div>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-600">
             Loading WildGuard...
           </p>
         </div>
@@ -494,7 +494,7 @@ const HomePage = () => {
   //main page
 
   return (
-    <div className="min-h-screen bg-[#061418] text-slate-100">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
 
       {/* header */}
       <Header currentUser={currentUser} activeTab={activeTab} setActiveTab={handleTabChange} onLogout={handleLogout} unreadCount={unreadCount} onOpenNotifications={openNotifications}/>
@@ -519,18 +519,18 @@ const HomePage = () => {
 const AccessDenied = ({role}) => {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-950/80 p-8 text-center shadow-2xl">
-        <div className="mx-auto mb-5 grid size-14 place-items-center rounded-full bg-red-500/10 text-red-400">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white/90 p-8 text-center shadow-2xl">
+        <div className="mx-auto mb-5 grid size-14 place-items-center rounded-full bg-red-500/10 text-red-600">
           <AlertTriangle size={28}/>
         </div>
 
-        <h2 className="mb-2 text-xl font-semibold text-slate-100">Access Restricted</h2>
+        <h2 className="mb-2 text-xl font-semibold text-slate-900">Access Restricted</h2>
 
-        <p className="mb-4 text-sm leading-6 text-slate-400">
+        <p className="mb-4 text-sm leading-6 text-slate-600">
           Your current role does not have permission to access this WildGuard module.
         </p>
 
-        <div className="inline-flex items-center rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-400">
+        <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600">
           Role: {role}
         </div>
       </div>

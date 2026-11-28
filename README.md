@@ -239,7 +239,6 @@ wild/
         │   └── useRoboflowStream.js
         ├── utils/
         │   ├── detectionModel.js
-        │   ├── teachableMachine.js
         │   ├── roboflowStream.js
         │   ├── wildlifeDetection.js
         │   ├── wildlifePrediction.js
@@ -466,8 +465,7 @@ Groups:
 
 | File | Purpose |
 |---|---|
-| `detectionModel.js` | The inference facade: `predictWildlife`, `runDetection`, `runTeachableDetection`, `captureFrame` (canvas → JPEG base64, downscaled), `mapPredictResponse`, `getModelInfo`, plus class metadata (`DETECTION_SPECIES`, `CLASS_META`, `resolveClassMeta`, `TARGET_SPECIES`). |
-| `teachableMachine.js` | Optional Teachable Machine image model (loaded from its metadata URL); `predictFromVideo` classifies a video element. |
+| `detectionModel.js` | The inference facade: `predictWildlife`, `runDetection`, `captureFrame` (canvas → JPEG base64, downscaled), `mapPredictResponse`, `getModelInfo`, plus class metadata (`DETECTION_SPECIES`, `CLASS_META`, `resolveClassMeta`, `TARGET_SPECIES`). |
 | `roboflowStream.js` | Low-level Roboflow client: `isRoboflowConfigured`, `startRoboflowStream`, `stopRoboflowStream`, `mapRoboflowOutput`, `ROBOFLOW_MODEL_NAME`. |
 | `handleWildlifePrediction.js` | Bridges a prediction to app state: adds the detection to the log, raises a notification, plays the alert sound, and posts a persisted notification. |
 | `wildlifePrediction.js` | Builds the notification object (title, message, alert level) for a species/confidence pair. |
@@ -755,10 +753,6 @@ Outbound SMS goes through TextBee (`POST /gateway/send-sms`, `x-api-key` header)
 ### Roboflow provider (optional)
 
 When the three `VITE_ROBOFLOW_*` values are present, `useRoboflowStream` opens a WebRTC inference session against the configured workflow. Predictions arrive pre-annotated on the video, so the local overlay is suppressed; only the detection data populates the log/notifications.
-
-### Teachable Machine (optional)
-
-`utils/teachableMachine.js` can load an image model from its metadata URL and classify a video element. It is used only if invoked; the default path is backend YOLO.
 
 ---
 

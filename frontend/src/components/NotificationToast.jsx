@@ -42,7 +42,7 @@ const NotificationToast = ({
   const getIcon = () => {
     if (notification.type === "danger") {
       return (
-        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-red-500/15 text-red-400 ring-1 ring-red-500/20">
+        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-red-500/15 text-red-600 ring-1 ring-red-500/20">
           <AlertTriangle size={21} />
         </div>
       );
@@ -50,7 +50,7 @@ const NotificationToast = ({
 
     if (notification.type === "ai") {
       return (
-        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/20">
+        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-emerald-600 ring-1 ring-emerald-500/20">
           <ShieldAlert size={21} />
         </div>
       );
@@ -58,14 +58,14 @@ const NotificationToast = ({
 
     if (notification.type === "success") {
       return (
-        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/20">
+        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-emerald-600 ring-1 ring-emerald-500/20">
           <CheckCircle2 size={21} />
         </div>
       );
     }
 
     return (
-      <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-500/15 text-blue-400 ring-1 ring-blue-500/20">
+      <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-500/15 text-blue-600 ring-1 ring-blue-500/20">
         <Bell size={21} />
       </div>
     );
@@ -80,12 +80,12 @@ const NotificationToast = ({
       return "border-emerald-500/30";
     }
 
-    return "border-slate-700";
+    return "border-slate-300";
   };
 
   return (
     <div
-      className={`fixed right-4 top-24 z-9999 w-[calc(100%-2rem)] max-w-[390px] overflow-hidden rounded-2xl border ${getBorder()} bg-slate-950/95 shadow-[0_20px_60px_rgba(0,0,0,.55)] backdrop-blur-xl`}
+      className={`fixed right-4 top-24 z-9999 w-[calc(100%-2rem)] max-w-[390px] overflow-hidden rounded-2xl border ${getBorder()} bg-white/95 shadow-[0_20px_60px_rgba(0,0,0,.55)] backdrop-blur-xl`}
       role="alert"
     >
       {/* TOP ACCENT */}
@@ -105,7 +105,7 @@ const NotificationToast = ({
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="text-sm font-semibold text-slate-900">
                 {notification.title}
               </h3>
             </div>
@@ -113,23 +113,23 @@ const NotificationToast = ({
             <button
               type="button"
               onClick={onClose}
-              className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-lg text-slate-500 transition hover:bg-slate-800 hover:text-slate-200"
+              className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-800"
             >
               <X size={15} />
             </button>
           </div>
 
-          <p className="mt-1.5 text-xs leading-5 text-slate-400">
+          <p className="mt-1.5 text-xs leading-5 text-slate-600">
             {notification.message}
           </p>
 
           {confidencePct !== null && (
             <div className="mt-3 flex items-center gap-2">
-              <span className="text-[12px] text-slate-400">
+              <span className="text-xs text-slate-600">
                 Confidence
               </span>
 
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200">
                 <div
                   className="h-full rounded-full bg-emerald-400"
                   style={{
@@ -138,22 +138,22 @@ const NotificationToast = ({
                 />
               </div>
 
-              <span className="text-[13px] font-semibold text-emerald-400">
+              <span className="text-sm font-semibold text-emerald-600">
                 {confidencePct}%
               </span>
             </div>
           )}
 
           {notification.location && (
-            <p className="mt-2 text-[13px] text-slate-500">
+            <p className="mt-2 text-sm text-slate-600">
               Location:{" "}
-              <span className="text-slate-400">
+              <span className="text-slate-600">
                 {notification.location}
               </span>
             </p>
           )}
 
-          <div className="mt-2 text-[12px] text-slate-500">
+          <div className="mt-2 text-xs text-slate-600">
             {formatDateTime(notification.timestamp) || "Just now"}
           </div>
         </div>

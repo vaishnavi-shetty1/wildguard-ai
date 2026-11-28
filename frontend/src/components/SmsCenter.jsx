@@ -733,21 +733,21 @@ const SmsCenter = ({ currentUser, onNotification }) => {
           HEADER
           ================================================= */}
 
-      <section className="rounded-2xl border border-slate-800 bg-slate-950/70">
+      <section className="rounded-2xl border border-slate-200 bg-white">
 
         <div className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
 
           <div>
 
-            <h1 className="text-xl font-semibold tracking-tight text-slate-100 sm:text-2xl">
+            <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
               SMS center
             </h1>
 
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-400">
+            <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">
               Send an alert, a test, or an emergency message to the people on your list.
             </p>
 
-            <p className="mt-2 text-[13px] text-slate-500">
+            <p className="mt-2 text-sm text-slate-600">
               Signed in as {roleLabel}
             </p>
 
@@ -761,7 +761,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
             onClick={
               sendEmergencySOS
             }
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-2.5 text-[13px] font-semibold text-red-400 transition hover:bg-red-500/20"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-500/20"
           >
             <ShieldAlert
               size={14}
@@ -819,7 +819,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
           TABS
           ================================================= */}
 
-      <div className="flex w-full overflow-x-auto rounded-lg border border-slate-800 bg-slate-950/60 p-1">
+      <div className="flex w-full overflow-x-auto rounded-lg border border-slate-200 bg-white p-1">
 
         <SmsTab
           active={
@@ -876,13 +876,13 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
           {/* COMPOSER */}
 
-          <section className="rounded-xl border border-slate-800 bg-slate-950/60">
+          <section className="rounded-xl border border-slate-200 bg-white">
 
-            <div className="border-b border-slate-800 p-4">
+            <div className="border-b border-slate-200 p-4">
 
               <div className="flex items-center gap-2">
 
-                <div className="grid size-8 place-items-center rounded-lg bg-emerald-500/10 text-emerald-400">
+                <div className="grid size-8 place-items-center rounded-lg bg-emerald-500/10 text-emerald-600">
                   <MessageSquare
                     size={14}
                   />
@@ -890,11 +890,11 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
                 <div>
 
-                  <h2 className="text-xs font-semibold text-slate-200">
+                  <h2 className="text-xs font-semibold text-slate-800">
                     Write a message
                   </h2>
 
-                  <p className="text-[12px] text-slate-500">
+                  <p className="text-xs text-slate-600">
                     It goes out as soon as you send it.
                   </p>
 
@@ -911,7 +911,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
               <div>
 
-                <label className="mb-2 block text-[12px] font-semibold text-slate-500">
+                <label className="mb-2 block text-xs font-semibold text-slate-600">
                   Message Type
                 </label>
 
@@ -986,11 +986,11 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
                 <div className="mb-2 flex items-center justify-between">
 
-                  <label className="text-[12px] font-semibold text-slate-500">
+                  <label className="text-xs font-semibold text-slate-600">
                     Message
                   </label>
 
-                  <span className="text-[12px] text-slate-600">
+                  <span className="text-xs text-slate-600">
                     {message.length}
                     /160
                   </span>
@@ -1007,7 +1007,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                   }
                   placeholder="e.g. Elephant near the north boundary. Stay inside until the patrol clears it."
                   rows={5}
-                  className="w-full resize-none rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3 text-xs leading-5 text-slate-200 outline-none placeholder:text-slate-700 focus:border-emerald-500/40 focus:ring-4 focus:ring-emerald-500/5"
+                  className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-5 text-slate-800 outline-none placeholder:text-slate-500 focus:border-emerald-500/40 focus:ring-4 focus:ring-emerald-500/5"
                 />
 
               </div>
@@ -1022,7 +1022,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                   onClick={
                     resetComposer
                   }
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-4 py-2.5 text-[13px] font-semibold text-slate-400 transition hover:bg-slate-800"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100"
                 >
                   <RefreshCw
                     size={12}
@@ -1040,7 +1040,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                   onClick={
                     handleSendSms
                   }
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-[13px] font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
                 >
 
                   {sending ? (
@@ -1074,25 +1074,25 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
           {/* RECIPIENTS */}
 
-          <section className="rounded-xl border border-slate-800 bg-slate-950/60">
+          <section className="rounded-xl border border-slate-200 bg-white">
 
-            <div className="border-b border-slate-800 p-4">
+            <div className="border-b border-slate-200 p-4">
 
               <div className="flex items-center justify-between">
 
                 <div>
 
-                  <h2 className="text-xs font-semibold text-slate-200">
+                  <h2 className="text-xs font-semibold text-slate-800">
                     Recipients
                   </h2>
 
-                  <p className="mt-1 text-[12px] text-slate-500">
+                  <p className="mt-1 text-xs text-slate-600">
                     Choose who gets this message.
                   </p>
 
                 </div>
 
-                <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-[12px] font-semibold text-emerald-400">
+                <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-semibold text-emerald-600">
                   {
                     selectedRecipients.length
                   } selected
@@ -1122,7 +1122,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                     )
                   }
                   placeholder="Search recipients..."
-                  className="w-full rounded-lg border border-slate-800 bg-slate-900 py-2 pl-9 pr-3 text-[13px] text-slate-300 outline-none placeholder:text-slate-700 focus:border-emerald-500/40"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-700 outline-none placeholder:text-slate-500 focus:border-emerald-500/40"
                 />
 
               </div>
@@ -1143,7 +1143,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                       event.target.value
                     )
                   }
-                  className="w-full cursor-pointer rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-[13px] text-slate-400 outline-none"
+                  className="w-full cursor-pointer rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600 outline-none"
                 >
 
                   <option value="all">
@@ -1178,7 +1178,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                 onClick={
                   selectAllRecipients
                 }
-                className="mt-3 flex w-full cursor-pointer items-center justify-between rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2 text-[12px] font-semibold text-slate-400 transition hover:bg-slate-900"
+                className="mt-3 flex w-full cursor-pointer items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100"
               >
 
                 <span>
@@ -1195,7 +1195,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
               <div className="mt-3 max-h-82.5 space-y-1.5 overflow-y-auto pr-1">
 
                 {availableRecipients.length === 0 && (
-                  <p className="px-2 py-6 text-center text-[12px] text-slate-600">
+                  <p className="px-2 py-6 text-center text-xs text-slate-600">
                     No users available yet. Add a user in the control panel.
                   </p>
                 )}
@@ -1235,15 +1235,15 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                             ? "cursor-not-allowed border-transparent opacity-50"
                             : selected
                             ? "cursor-pointer border-emerald-500/20 bg-emerald-500/5"
-                            : "cursor-pointer border-transparent hover:border-slate-800 hover:bg-slate-900"
+                            : "cursor-pointer border-transparent hover:border-slate-200 hover:bg-slate-100"
                         }`}
                       >
 
                         <div
                           className={`grid size-7 shrink-0 place-items-center rounded-full ${
                             selected
-                              ? "bg-emerald-500/20 text-emerald-400"
-                              : "bg-slate-800 text-slate-500"
+                              ? "bg-emerald-500/20 text-emerald-600"
+                              : "bg-slate-200 text-slate-600"
                           }`}
                         >
 
@@ -1261,13 +1261,13 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
                         <div className="min-w-0 flex-1">
 
-                          <p className="truncate text-[13px] font-semibold text-slate-300">
+                          <p className="truncate text-sm font-semibold text-slate-700">
                             {
                               recipient.name
                             }
                           </p>
 
-                          <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                          <p className="mt-0.5 truncate text-2xs text-slate-600">
                             {
                               recipient.phone || "No phone number"
                             }
@@ -1300,24 +1300,24 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
       {activeSection ===
         "history" && (
-        <section className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/60">
+        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
 
-          <div className="flex flex-col gap-3 border-b border-slate-800 p-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 border-b border-slate-200 p-4 lg:flex-row lg:items-center lg:justify-between">
 
             <div>
 
-              <h2 className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+              <h2 className="flex items-center gap-2 text-xs font-semibold text-slate-800">
 
                 <History
                   size={14}
-                  className="text-emerald-400"
+                  className="text-emerald-600"
                 />
 
                 Message history
 
               </h2>
 
-              <p className="mt-1 text-[12px] text-slate-500">
+              <p className="mt-1 text-xs text-slate-600">
                 Every message sent from this console.
               </p>
 
@@ -1335,7 +1335,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                     event.target.value
                   )
                 }
-                className="cursor-pointer rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-[13px] text-slate-400 outline-none"
+                className="cursor-pointer rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600 outline-none"
               >
 
                 <option value="all">
@@ -1375,25 +1375,25 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
               <thead>
 
-                <tr className="border-b border-slate-900 text-left">
+                <tr className="border-b border-slate-100 text-left">
 
-                  <th className="px-4 py-3 text-[11px] text-slate-600">
+                  <th className="px-4 py-3 text-2xs text-slate-600">
                     Recipient
                   </th>
 
-                  <th className="px-4 py-3 text-[11px] text-slate-600">
+                  <th className="px-4 py-3 text-2xs text-slate-600">
                     Message
                   </th>
 
-                  <th className="px-4 py-3 text-[11px] text-slate-600">
+                  <th className="px-4 py-3 text-2xs text-slate-600">
                     Type
                   </th>
 
-                  <th className="px-4 py-3 text-[11px] text-slate-600">
+                  <th className="px-4 py-3 text-2xs text-slate-600">
                     Status
                   </th>
 
-                  <th className="px-4 py-3 text-[11px] text-slate-600">
+                  <th className="px-4 py-3 text-2xs text-slate-600">
                     Time
                   </th>
 
@@ -1402,20 +1402,20 @@ const SmsCenter = ({ currentUser, onNotification }) => {
               </thead>
 
 
-              <tbody className="divide-y divide-slate-900">
+              <tbody className="divide-y divide-slate-100">
 
                 {filteredLogs.map(
                   (log) => (
                     <tr
                       key={log.id}
-                      className="transition hover:bg-slate-900/40"
+                      className="transition hover:bg-slate-100"
                     >
 
                       <td className="px-4 py-3">
 
                         <div className="flex items-center gap-2">
 
-                          <div className="grid size-8 place-items-center rounded-lg bg-slate-900 text-slate-500">
+                          <div className="grid size-8 place-items-center rounded-lg bg-slate-50 text-slate-600">
                             <Phone
                               size={12}
                             />
@@ -1423,13 +1423,13 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
                           <div>
 
-                            <p className="text-[13px] font-semibold text-slate-300">
+                            <p className="text-sm font-semibold text-slate-700">
                               {
                                 log.recipientName
                               }
                             </p>
 
-                            <p className="text-[11px] text-slate-600">
+                            <p className="text-2xs text-slate-600">
                               {
                                 log.recipientPhone ||
                                 "No phone number"
@@ -1445,14 +1445,14 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
                       <td className="max-w-90 px-4 py-3">
 
-                        <p className="truncate text-[13px] text-slate-400">
+                        <p className="truncate text-sm text-slate-600">
                           {
                             log.message
                           }
                         </p>
 
                         {isAdmin && log.sentBy ? (
-                          <p className="mt-1 text-[10px] uppercase tracking-wide text-slate-600">
+                          <p className="mt-1 text-2xs uppercase tracking-wide text-slate-600">
                             by {log.sentBy}
                           </p>
                         ) : null}
@@ -1461,7 +1461,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                         currentUser &&
                         log.recipientId === currentUser.id &&
                         log.sentBy !== currentUser.username ? (
-                          <p className="mt-1 text-[10px] uppercase tracking-wide text-emerald-700">
+                          <p className="mt-1 text-2xs uppercase tracking-wide text-emerald-700">
                             received{log.sentBy ? ` from ${log.sentBy}` : ""}
                           </p>
                         ) : null}
@@ -1471,7 +1471,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
                       <td className="px-4 py-3">
 
-                        <span className="rounded border border-slate-800 bg-slate-900 px-2 py-1 text-[11px] capitalize text-slate-500">
+                        <span className="rounded border border-slate-200 bg-slate-50 px-2 py-1 text-2xs capitalize text-slate-600">
                           {log.triggerType.replace(
                             "_",
                             " "
@@ -1494,7 +1494,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
                       <td className="px-4 py-3">
 
-                        <span className="text-[12px] text-slate-600">
+                        <span className="text-xs text-slate-600">
                           {formatTime(
                             log.timestamp
                           )}
@@ -1522,23 +1522,23 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
       {activeSection ===
         "settings" && (
-        <section className="rounded-xl border border-slate-800 bg-slate-950/60">
+        <section className="rounded-xl border border-slate-200 bg-white">
 
-          <div className="flex items-center justify-between border-b border-slate-800 p-4">
+          <div className="flex items-center justify-between border-b border-slate-200 p-4">
 
             <div>
-              <h2 className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+              <h2 className="flex items-center gap-2 text-xs font-semibold text-slate-800">
 
                 <Settings2
                   size={14}
-                  className="text-emerald-400"
+                  className="text-emerald-600"
                 />
 
                 Settings
 
               </h2>
 
-              <p className="mt-1 text-[12px] text-slate-500">
+              <p className="mt-1 text-xs text-slate-600">
                 Choose when WildGuard texts people on its own, and what the message says it is from.
               </p>
             </div>
@@ -1546,7 +1546,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
             <button
               type="button"
               onClick={saveSmsConfig}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-[13px] font-semibold text-emerald-400 transition hover:bg-emerald-500/20"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-600 transition hover:bg-emerald-500/20"
             >
               <Save size={13} />
               Save changes
@@ -1559,17 +1559,17 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
             {/* AUTO ALERT */}
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
 
               <div className="flex items-center justify-between">
 
                 <div>
 
-                  <p className="text-xs font-semibold text-slate-300">
+                  <p className="text-xs font-semibold text-slate-700">
                     Send alerts automatically
                   </p>
 
-                  <p className="mt-1 max-w-sm text-[12px] leading-4 text-slate-500">
+                  <p className="mt-1 max-w-sm text-xs leading-4 text-slate-600">
                     Text the list when a detection matches the species and severity below.
                   </p>
 
@@ -1597,9 +1597,9 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
             {/* SENDER */}
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
 
-              <label className="text-[12px] font-semibold text-slate-500">
+              <label className="text-xs font-semibold text-slate-600">
                 Sender name
               </label>
 
@@ -1616,7 +1616,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                     })
                   )
                 }
-                className="mt-2 w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-slate-300 outline-none focus:border-emerald-500/40"
+                className="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 outline-none focus:border-emerald-500/40"
               />
 
             </div>
@@ -1624,9 +1624,9 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
             {/* ALERT LEVELS */}
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
 
-              <p className="text-[12px] font-semibold text-slate-500">
+              <p className="text-xs font-semibold text-slate-600">
                 Alert levels that trigger a text
               </p>
 
@@ -1669,10 +1669,10 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                             })
                           )
                         }
-                        className={`cursor-pointer rounded-lg border px-3 py-2 text-[12px] font-semibold transition ${
+                        className={`cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold transition ${
                           active
-                            ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-                            : "border-slate-800 bg-slate-900 text-slate-600"
+                            ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600"
+                            : "border-slate-200 bg-slate-50 text-slate-600"
                         }`}
                       >
                         {level}
@@ -1688,9 +1688,9 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
             {/* SPECIES */}
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
 
-              <p className="text-[12px] font-semibold text-slate-500">
+              <p className="text-xs font-semibold text-slate-600">
                 Animals that trigger a text
               </p>
 
@@ -1734,10 +1734,10 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                             })
                           )
                         }
-                        className={`cursor-pointer rounded-lg border px-3 py-2 text-[12px] transition ${
+                        className={`cursor-pointer rounded-lg border px-3 py-2 text-xs transition ${
                           active
-                            ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-                            : "border-slate-800 bg-slate-900 text-slate-600"
+                            ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600"
+                            : "border-slate-200 bg-slate-50 text-slate-600"
                         }`}
                       >
                         {species}
@@ -1753,7 +1753,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
             {/* GATEWAY */}
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4 lg:col-span-2">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-2">
 
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
@@ -1762,8 +1762,8 @@ const SmsCenter = ({ currentUser, onNotification }) => {
                   <div
                     className={`grid size-9 place-items-center rounded-lg ${
                       gatewayOnline
-                        ? "bg-emerald-500/10 text-emerald-400"
-                        : "bg-amber-500/10 text-amber-400"
+                        ? "bg-emerald-500/10 text-emerald-600"
+                        : "bg-amber-500/10 text-amber-600"
                     }`}
                   >
                     <Radio
@@ -1773,11 +1773,11 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
                   <div>
 
-                    <p className="text-xs font-semibold text-slate-300">
+                    <p className="text-xs font-semibold text-slate-700">
                       Delivery
                     </p>
 
-                    <p className="mt-1 text-[12px] text-slate-500">
+                    <p className="mt-1 text-xs text-slate-600">
                       {gatewaySummary}
                     </p>
 
@@ -1787,10 +1787,10 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
 
                 <span
-                  className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-semibold ${
+                  className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
                     gatewayOnline
-                      ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-                      : "border-amber-500/20 bg-amber-500/10 text-amber-400"
+                      ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600"
+                      : "border-amber-500/20 bg-amber-500/10 text-amber-600"
                   }`}
                 >
 
@@ -1829,29 +1829,29 @@ const SmsStat = ({
   description,
 }) => {
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+    <div className="rounded-xl border border-slate-200 bg-white p-4">
 
       <div className="flex items-start justify-between">
 
         <div>
 
-          <p className="text-[13px] text-slate-400">
+          <p className="text-sm text-slate-600">
             {label}
           </p>
 
-          <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-100">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">
             {value}
           </p>
 
         </div>
 
-        <div className="text-slate-500">
+        <div className="text-slate-600">
           <Icon size={16} />
         </div>
 
       </div>
 
-      <p className="mt-2 text-[12px] text-slate-500">
+      <p className="mt-2 text-xs text-slate-600">
         {description}
       </p>
 
@@ -1874,10 +1874,10 @@ const SmsTab = ({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-[13px] font-semibold transition ${
+      className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold transition ${
         active
-          ? "bg-slate-800 text-slate-100"
-          : "text-slate-500 hover:text-slate-300"
+          ? "bg-slate-200 text-slate-900"
+          : "text-slate-600 hover:text-slate-700"
       }`}
     >
       <Icon size={12} />
@@ -1901,10 +1901,10 @@ const TriggerButton = ({
     <button
       type="button"
       onClick={onClick}
-      className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-2 py-2.5 text-[12px] font-semibold transition ${
+      className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-2 py-2.5 text-xs font-semibold transition ${
         active
-          ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-          : "border-slate-800 bg-slate-900 text-slate-500 hover:text-slate-300"
+          ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600"
+          : "border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-700"
       }`}
     >
       <Icon size={12} />
@@ -1926,35 +1926,35 @@ const SmsStatus = ({
     delivered: {
       label: "Delivered",
       className:
-        "border-emerald-500/20 bg-emerald-500/10 text-emerald-400",
+        "border-emerald-500/20 bg-emerald-500/10 text-emerald-600",
       icon: CheckCircle2,
     },
 
     sent: {
       label: "Sent",
       className:
-        "border-blue-500/20 bg-blue-500/10 text-blue-400",
+        "border-blue-500/20 bg-blue-500/10 text-blue-600",
       icon: Send,
     },
 
     simulated: {
       label: "Simulated",
       className:
-        "border-amber-500/20 bg-amber-500/10 text-amber-400",
+        "border-amber-500/20 bg-amber-500/10 text-amber-600",
       icon: Zap,
     },
 
     failed: {
       label: "Failed",
       className:
-        "border-red-500/20 bg-red-500/10 text-red-400",
+        "border-red-500/20 bg-red-500/10 text-red-600",
       icon: X,
     },
 
     no_phone: {
       label: "No phone",
       className:
-        "border-slate-500/20 bg-slate-500/10 text-slate-400",
+        "border-slate-500/20 bg-slate-500/10 text-slate-600",
       icon: AlertTriangle,
     },
   };
@@ -1968,7 +1968,7 @@ const SmsStatus = ({
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-semibold ${current.className}`}
+      className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-2xs font-semibold ${current.className}`}
     >
       <Icon size={9} />
       {current.label}
@@ -1992,7 +1992,7 @@ const Toggle = ({
       className={`relative h-5 w-9 cursor-pointer rounded-full transition ${
         enabled
           ? "bg-emerald-500"
-          : "bg-slate-700"
+          : "bg-slate-300"
       }`}
     >
 

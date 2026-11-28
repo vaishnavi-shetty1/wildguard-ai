@@ -4,20 +4,20 @@ import {ArrowRight,Eye,EyeOff,AlertCircle,CheckCircle2} from "lucide-react";
 import AuthLayout from "../components/AuthLayout";
 import { registerUser } from "../api";
 
-const inputClass = "w-full rounded-[12px] border border-[#94aaa133] bg-white/3 px-3.5 py-2.5 text-sm text-[#f3f7f5] outline-none placeholder:text-[#cadcd67a] focus:border-[#7aebb0bf] focus:bg-white/5 focus:ring-4 focus:ring-[#4abf7f1f]";
+const inputClass = "w-full rounded-[12px] border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/15";
 
-const selectClass = "w-full appearance-none rounded-[12px] border border-[#94aaa133] bg-[#0b2024] px-3.5 py-2.5 text-sm text-[#f3f7f5] outline-none focus:border-[#7aebb0bf] focus:ring-4 focus:ring-[#4abf7f1f]";
+const selectClass = "w-full appearance-none rounded-[12px] border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15";
 
 // reusable field
 const Field = ({label,name,placeholder,value,onChange,error,type = "text",password = false,visible = false,toggle}) => {
   return (
-    <label className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold text-[#ecfef5]">
+    <label className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold text-slate-800">
       <span>{label}</span>
       <div className="relative">
         <input className={`${inputClass} ${password ? "pr-11" : ""}`} type={ password ? visible ? "text" : "password" : type} name={name} placeholder={placeholder} value={value} onChange={onChange} autoComplete={ name === "password" ? "new-password" : name === "confirmPassword"  ? "new-password" : name === "email" ? "email" : "off"}required/>
 
         {password && (
-          <button type="button" onClick={toggle} className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-[#e0efe9d9] hover:text-white" aria-label={visible ? "Hide password" : "Show password"}>
+          <button type="button" onClick={toggle} className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-slate-600 hover:text-slate-900" aria-label={visible ? "Hide password" : "Show password"}>
             {visible ? (
               <EyeOff size={17} />
             ) : (
@@ -29,7 +29,7 @@ const Field = ({label,name,placeholder,value,onChange,error,type = "text",passwo
       </div>
 
       {error && (
-        <span className="text-[14px] font-normal text-[#ffafaf]">
+        <span className="text-sm font-normal text-red-600">
           {error}
         </span>
       )}
@@ -169,7 +169,7 @@ const Register = () => {
     >
       {/* error handling */}
       {errors.form && (
-        <div className="mb-3 flex items-center gap-2 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-xs text-red-300">
+        <div className="mb-3 flex items-center gap-2 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-xs text-red-600">
 
           <AlertCircle size={16} />
 
@@ -181,7 +181,7 @@ const Register = () => {
       {/* SUCCESS */}
 
       {success && (
-        <div className="mb-3 flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-500/10 p-3 text-xs text-emerald-300">
+        <div className="mb-3 flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-500/10 p-3 text-xs text-emerald-600">
 
           <CheckCircle2 size={16} />
 
@@ -276,7 +276,7 @@ const Register = () => {
 
         {/* Role */}
 
-        <label className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold text-[#ecfef5]">
+        <label className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold text-slate-800">
 
           <span>Select role</span>
 
@@ -318,7 +318,7 @@ const Register = () => {
 
         {/* SMS */}
 
-        <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#8cb3a426] bg-white/3 px-3 py-2.5">
+        <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
 
           <input
             type="checkbox"
@@ -331,11 +331,11 @@ const Register = () => {
           />
 
           <div>
-            <span className="block text-xs font-semibold text-[#ecfef5]">
+            <span className="block text-xs font-semibold text-slate-800">
               Enable SMS alerts
             </span>
 
-            <span className="block text-[13px] font-normal text-[#cce4dcb3]">
+            <span className="block text-sm font-normal text-slate-600">
               Receive wildlife threat
               notifications.
             </span>
@@ -369,7 +369,7 @@ const Register = () => {
 
       {/* LOGIN LINK */}
 
-      <div className="mt-4 flex justify-center gap-2 text-xs text-[#cce4dcb3]">
+      <div className="mt-4 flex justify-center gap-2 text-xs text-slate-600">
 
         <span>
           Already have an account?
@@ -380,7 +380,7 @@ const Register = () => {
           onClick={() =>
             navigate("/login")
           }
-          className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-[#d7f7e4] hover:text-[#7fe6b4]"
+          className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-emerald-700 hover:text-emerald-600"
         >
           Sign in here
         </button>

@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, AlertCircle, MailCheck } from "lucide-react";
 import AuthLayout from "../components/AuthLayout";
 import { requestPasswordReset } from "../api";
 
-const inputClass = "w-full rounded-[12px] border border-[#94aaa133] bg-white/3 px-3.5 py-3 text-sm text-[#f3f7f5] outline-none placeholder:text-[#cadcd67a] focus:border-[#7aebb0bf] focus:bg-white/5 focus:ring-4 focus:ring-[#4abf7f1f]";
+const inputClass = "w-full rounded-[12px] border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/15";
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
@@ -43,7 +43,7 @@ const ForgotPassword = () => {
       }
     >
       {error && (
-        <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-xs text-red-300">
+        <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-xs text-red-600">
           <AlertCircle size={16} className="mt-0.5 shrink-0" />
           <span>{error}</span>
         </div>
@@ -51,18 +51,18 @@ const ForgotPassword = () => {
 
       {sent ? (
         <>
-          <div className="flex items-start gap-3 rounded-xl border border-emerald-400/20 bg-emerald-500/10 p-4 text-sm text-emerald-200">
+          <div className="flex items-start gap-3 rounded-xl border border-emerald-400/20 bg-emerald-500/10 p-4 text-sm text-emerald-700">
             <MailCheck size={18} className="mt-0.5 shrink-0" />
             <span>{sent.message}</span>
           </div>
 
           {sent.reset_url && (
-            <div className="mt-4 rounded-xl border border-amber-400/20 bg-amber-500/10 p-4 text-xs text-amber-200">
+            <div className="mt-4 rounded-xl border border-amber-400/20 bg-amber-500/10 p-4 text-xs text-amber-700">
               <p className="mb-2 font-semibold">Development only — email isn't configured.</p>
               <button
                 type="button"
                 onClick={() => navigate(sent.reset_url.replace(/^https?:\/\/[^/]+/, ""))}
-                className="cursor-pointer break-all border-0 bg-transparent p-0 text-left font-semibold text-[#7fe6b4] underline hover:text-[#a6f3cc]"
+                className="cursor-pointer break-all border-0 bg-transparent p-0 text-left font-semibold text-emerald-600 underline hover:text-emerald-700"
               >
                 Open your reset link
               </button>
@@ -80,7 +80,7 @@ const ForgotPassword = () => {
         </>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-4">
-          <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#ecfef5]">
+          <label className="flex flex-col gap-1.5 text-sm font-semibold text-slate-800">
             <span>Email address</span>
             <input
               className={inputClass}
@@ -118,7 +118,7 @@ const ForgotPassword = () => {
           <button
             type="button"
             onClick={() => navigate("/login")}
-            className="cursor-pointer border-0 bg-transparent text-xs font-semibold text-[#cce4dcb3] hover:text-[#d7f7e4]"
+            className="cursor-pointer border-0 bg-transparent text-xs font-semibold text-slate-600 hover:text-emerald-700"
           >
             Back to sign in
           </button>

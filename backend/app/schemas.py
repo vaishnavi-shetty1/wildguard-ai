@@ -287,7 +287,7 @@ class AIPredictRequest(BaseModel):
         ...,
         description="Base64-encoded image (JPEG/PNG), with or without a `data:` URI prefix",
     )
-    confidence_threshold: float = Field(0.25, ge=0.01, le=1.0)
+    confidence_threshold: float = Field(0.40, ge=0.01, le=1.0)
     iou_threshold: float = Field(0.45, ge=0.05, le=1.0)
     max_detections: int = Field(20, ge=1, le=100)
     draw_boxes: bool = Field(

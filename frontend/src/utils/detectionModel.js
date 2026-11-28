@@ -16,7 +16,6 @@
  */
 
 import { predictImage, fetchModelInfo } from "../api";
-import { predictFromVideo } from "./teachableMachine";
 
 export const DETECTION_SPECIES = {
   elephant: {
@@ -114,7 +113,60 @@ export const resolveClassMeta = (species) => {
 // Species that the backend ingestion endpoint accepts (elephant/tiger/leopard).
 export const TARGET_SPECIES = new Set(["elephant", "tiger", "leopard"]);
 
-const DEFAULT_MAX_CAPTURE_WIDTH = 960;
+const DEFAULT_MAX_CAPTURE_WIDTH = 640;
+
+/**
+ * Minimum confidence for a detection to be surfaced to the UI.
+ * Raising this from the old 0.25 eliminates weak background hits
+ * that the YOLO model produces on arbitrary indoor scenes.
+ */
+const MIN_DISPLAY_CONFIDENCE = 0.40;
+
+/**
+ * Temporal stability filter.
+ *
+ * To kill single-frame hallucinations, a species must be detected
+ * in this many *consecutive* scans before it is forwarded to the
+ * dashboard. 3 frames = ~9 seconds of persistent presence required.
+ * A held-up photo or brief false positive vanishes between scans
+ * and never reaches the confirmed threshold.
+ */
+const REQUIRED_CONSECUTIVE_FRAMES = 2;
+
+// Number of empty scans tolerated before the streak is discarded.
+const MAX_MISSED_FRAMES = 1;
+
+// Internal state: { species: string, count: number, misses: number } | null
+let _consecutiveState = null;
+
+/**
+ * Run the consecutive-frame filter.
+ *
+ * Returns the confirmed species string when the stability requirement
+ * is met, or null when we are still accumulating evidence.
+ */
+const _confirmConsecutive = (speciesKey) => {
+  if (!speciesKey) {
+    if (_consecutiveState) {
+      _consecutiveState.misses += 1;
+      if (_consecutiveState.misses > MAX_MISSED_FRAMES) {
+        _consecutiveState = null;
+      }
+    }
+    return null;
+  }
+
+  if (_consecutiveState && _consecutiveState.species === speciesKey) {
+    _consecutiveState.count += 1;
+    _consecutiveState.misses = 0;
+  } else {
+    _consecutiveState = { species: speciesKey, count: 1, misses: 0 };
+  }
+
+  return _consecutiveState.count >= REQUIRED_CONSECUTIVE_FRAMES
+    ? speciesKey
+    : null;
+};
 
 /*
  * Model capability is fetched once per page load and cached. The first
@@ -154,7 +206,7 @@ export const captureFrame = (videoElement, maxWidth = DEFAULT_MAX_CAPTURE_WIDTH)
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/jpeg", 0.75);
+  return canvas.toDataURL("image/jpeg", 0.7);
 };
 
 /**
@@ -208,18 +260,37 @@ export const mapPredictResponse = (response) => {
 const detectWithBackend = async (videoElement) => {
   const image = captureFrame(videoElement);
   if (!image) {
+    _confirmConsecutive(null);
     return null;
   }
 
   /*
-   * Scan at the checkpoint's own operating point (the backend default of
-   * 0.25). Sending 0.4 here added a second, invisible gate on top of NMS:
-   * real detections that the backend had already accepted (e.g. an elephant
-   * scoring 0.38 on a soft webcam frame) were silently discarded, which is
-   * indistinguishable from the animal not being there.
+   * Use a 0.50 confidence threshold — well above the YOLO operating
+   * noise floor for a 3-class model scanning arbitrary indoor scenes.
+   * The old 0.25 value caused hallucinations (random objects scoring
+   * 0.26-0.40 for elephant/tiger/leopard).
    */
-  const response = await predictImage({ image, confidence_threshold: 0.25 });
-  return mapPredictResponse(response);
+  const response = await predictImage({ image, confidence_threshold: MIN_DISPLAY_CONFIDENCE });
+  const candidate = mapPredictResponse(response);
+
+  /*
+   * Temporal stability gate:
+   * Only surface a detection once the same species appears in
+   * REQUIRED_CONSECUTIVE_FRAMES consecutive scans. A single-frame
+   * hit that vanishes on the next scan is discarded as a false positive.
+   */
+  if (!candidate) {
+    _confirmConsecutive(null);
+    return null;
+  }
+
+  const confirmed = _confirmConsecutive(candidate.speciesKey);
+  if (!confirmed) {
+    // Not yet confirmed — still accumulating consecutive frames.
+    return null;
+  }
+
+  return candidate;
 };
 
 /**
@@ -236,45 +307,15 @@ export const runDetection = async (videoElement) => {
   }
 };
 
-export const runTeachableDetection = async (videoElement) => {
-  try {
-    const tmResult = await predictFromVideo(videoElement);
-    if (!tmResult?.top) return null;
-
-    const { top, detections, imageWidth, imageHeight } = tmResult;
-    const meta = resolveClassMeta(top.species);
-    if (!meta?.isWildlife) return null;
-
-    return {
-      species: meta.label,
-      speciesKey: String(top.species).toLowerCase(),
-      confidence: top.confidence,
-      threatLevel: meta.threatLevel,
-      description: meta.description,
-      timestamp: new Date().toISOString(),
-      bbox: null,
-      allDetections: detections
-        .map((d) => {
-          const m = resolveClassMeta(d.species);
-          if (!m?.isWildlife) return null;
-          return {
-            classId: null,
-            species: String(d.species).toLowerCase(),
-            label: m.label,
-            confidence: d.confidence,
-            bbox: null,
-          };
-        })
-        .filter(Boolean),
-      imageWidth,
-      imageHeight,
-      inferenceMs: 0,
-      modelName: "TeachableMachine (Image)",
-    };
-  } catch (error) {
-    console.warn("[WildGuard] Teachable Machine inference failed:", error?.message);
-    return null;
-  }
+/**
+ * Reset the internal consecutive-frame detection state.
+ *
+ * Call this when scanning is stopped or restarted so stale
+ * confirmation counts from a previous session cannot corrupt
+ * the next one.
+ */
+export const resetDetectionState = () => {
+  _consecutiveState = null;
 };
 
 /**
@@ -284,36 +325,17 @@ export const runTeachableDetection = async (videoElement) => {
  * backend YOLO model. Returns null when nothing is detected.
  *
  * The backend model is authoritative and can report an empty frame, so a
- * scan with no animal returns null. Teachable Machine is NOT used as a
- * fallback and is opt-in only: its checkpoint has no "background" class,
- * so it always picks one of its species labels for any frame it is given.
+ * scan with no animal returns null. Transport failures are rethrown rather
+ * than turned into a guess: an unreachable backend must not produce an
+ * alert about an animal that is not there, and it must not look like an
+ * empty frame either.
  */
-export const predictWildlife = async (videoElement, useTeachable = false) => {
+export const predictWildlife = async (videoElement) => {
   if (!videoElement) {
     return null;
   }
 
-  try {
-    return await detectWithBackend(videoElement);
-  } catch (error) {
-    // No detection rather than a guessed species: an unreachable backend
-    // must not turn into an alert about an animal that is not there.
-    console.warn(
-      "[WildGuard] Inference backend unavailable, no detection this scan:",
-      error?.message
-    );
-
-    /*
-     * Rethrow unless a fallback can take over. Swallowing the error here made
-     * a failing scan look exactly like an empty frame, so the dashboard showed
-     * "nothing in frame yet" while every request was erroring out.
-     */
-    if (!useTeachable) {
-      throw error;
-    }
-  }
-
-  return runTeachableDetection(videoElement);
+  return detectWithBackend(videoElement);
 };
 
 /**

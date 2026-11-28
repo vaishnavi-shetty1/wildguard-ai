@@ -7,6 +7,24 @@ cd backend
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 venv311\Scripts\activate
+
+
+------JETSON------
+ip a --JETSON_IP 
+nc -zv <WIFI_IP> 8000  #nc -zv 10.142.121.55 8000 
+curl -v --max-time 10 http://<WIFI_IP>:8000/docs
+
+
+-------PC---------
+ipconfig --WIFI_IP
+netsh advfirewall set allprofiles state off
+netsh advfirewall set allprofiles state on
+netsh advfirewall firewall add rule name="WildGuard" dir=in action=allow protocol=TCP localport=8000
+netsh advfirewall firewall show rule name="WildGuard"
+Get-NetConnectionProfile
+netsh advfirewall firewall add rule name="WildGuard-all" dir=in action=allow protocol=TCP localport=8000 profile=any
+Get-NetIPAddress -InterfaceAlias "Wi-Fi" -AddressFamily IPv4
+ping <JETSON_IP>

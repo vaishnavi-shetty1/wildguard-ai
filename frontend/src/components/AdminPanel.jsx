@@ -214,16 +214,16 @@ const AdminPanel = ({ currentUser, onNotification }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#071417] px-4 py-6 text-slate-100 md:px-6">
+    <div className="min-h-screen bg-slate-50 px-4 py-6 text-slate-900 md:px-6">
       <div className="mx-auto max-w-7xl space-y-6">
 
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-semibold text-white md:text-3xl">
+          <h1 className="text-2xl font-semibold text-slate-900 md:text-3xl">
             Control panel
           </h1>
 
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
             People, text settings, and security in one place.
           </p>
         </div>
@@ -237,7 +237,7 @@ const AdminPanel = ({ currentUser, onNotification }) => {
         </div>
 
         {/* Navigation */}
-        <div className="flex overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/70 p-1">
+        <div className="flex overflow-x-auto rounded-xl border border-slate-200 bg-white p-1">
           <AdminTab active={activeSection === "users"} onClick={() => setActiveSection("users")} icon={Users} label="People"/>
           <AdminTab active={activeSection === "sms"} onClick={() => setActiveSection("sms")} icon={MessageSquare} label="SMS settings"/>
           <AdminTab active={activeSection === "security"} onClick={() => setActiveSection("security")} icon={Lock} label="Security"/>
@@ -245,13 +245,13 @@ const AdminPanel = ({ currentUser, onNotification }) => {
 
         {/* USER MANAGEMENT */}
         {activeSection === "users" && (
-          <section className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/70">
-            <div className="flex flex-col gap-4 border-b border-slate-800 p-5 lg:flex-row lg:items-center lg:justify-between">
+          <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div className="flex flex-col gap-4 border-b border-slate-200 p-5 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <h2 className="font-semibold text-white">
+                <h2 className="font-semibold text-slate-900">
                   People
                 </h2>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-600">
                   {canManageUsers
                     ? "Create, modify, activate, and deactivate system users."
                     : "Add people, and manage the accounts you created."}
@@ -263,20 +263,20 @@ const AdminPanel = ({ currentUser, onNotification }) => {
                   <Plus className="h-4 w-4" />Add User
                 </button>
               ) : (
-                <span className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-400">
+                <span className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-600">
                   View only
                 </span>
               )}
             </div>
 
             {/* Filters */}
-            <div className="flex flex-col gap-3 border-b border-slate-800 p-4 md:flex-row">
+            <div className="flex flex-col gap-3 border-b border-slate-200 p-4 md:flex-row">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
-                <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search users..." className="w-full rounded-xl border border-slate-800 bg-slate-900 py-2.5 pl-10 pr-3 text-sm text-slate-200 outline-none focus:border-emerald-500/50"/>
+                <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search users..." className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-sm text-slate-800 outline-none focus:border-emerald-500/50"/>
               </div>
 
-              <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm text-slate-300 outline-none">
+              <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-700 outline-none">
                 <option value="all">All Roles</option>
                 <option value="admin">Admin</option>
                 <option value="operator">Operator</option>
@@ -290,7 +290,7 @@ const AdminPanel = ({ currentUser, onNotification }) => {
             <div className="overflow-x-auto">
               <table className="w-full min-w-225">
                 <thead>
-                  <tr className="border-b border-slate-800 bg-slate-900/50 text-left text-[13px] text-slate-500">
+                  <tr className="border-b border-slate-200 bg-slate-50 text-left text-sm text-slate-600">
                     <th className="px-5 py-3">User</th>
                     <th className="px-5 py-3">Role</th>
                     <th className="px-5 py-3">Location</th>
@@ -302,15 +302,15 @@ const AdminPanel = ({ currentUser, onNotification }) => {
 
                 <tbody>
                   {filteredUsers.map((user) => (
-                    <tr key={user.id} className="border-b border-slate-900 hover:bg-slate-900/40">
+                    <tr key={user.id} className="border-b border-slate-100 hover:bg-slate-100">
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-500/10 font-semibold text-emerald-400">
+                          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-500/10 font-semibold text-emerald-600">
                             {user.username.charAt(0).toUpperCase()}
                           </div>
 
                           <div>
-                            <p className="text-sm font-semibold text-slate-200">
+                            <p className="text-sm font-semibold text-slate-800">
                               {user.username}
                             </p>
 
@@ -326,13 +326,13 @@ const AdminPanel = ({ currentUser, onNotification }) => {
                         <RoleBadge role={user.role} />
                       </td>
 
-                      <td className="px-5 py-4 text-xs text-slate-400">
+                      <td className="px-5 py-4 text-xs text-slate-600">
                         {user.locationName || "—"}
                       </td>
 
                       <td className="px-5 py-4">
                         {user.smsAlertsEnabled ? (
-                          <span className="text-xs font-semibold text-emerald-400">
+                          <span className="text-xs font-semibold text-emerald-600">
                             Enabled
                           </span>
                         ) : (
@@ -344,12 +344,12 @@ const AdminPanel = ({ currentUser, onNotification }) => {
 
                       <td className="px-5 py-4">
                         {user.isActive ? (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                             Active
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
                             <span className="h-1.5 w-1.5 rounded-full bg-slate-500" />
                             Inactive
                           </span>
@@ -362,12 +362,12 @@ const AdminPanel = ({ currentUser, onNotification }) => {
                           {canEditUser(user) ? (
                             <>
 
-                              <button type="button" onClick={() => openEditUser(user)} title="Edit user" className="rounded-lg border border-slate-800 bg-slate-900 p-2 text-slate-400 transition hover:border-emerald-500/30 hover:text-emerald-400">
+                              <button type="button" onClick={() => openEditUser(user)} title="Edit user" className="rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-600 transition hover:border-emerald-500/30 hover:text-emerald-600">
                                 <Edit3 className="h-3.5 w-3.5" />
                               </button>
 
                               <button type="button" onClick={() =>toggleUserStatus(user)} title={ user.isActive ? "Deactivate" : "Activate" }
-                                className="rounded-lg border border-slate-800 bg-slate-900 p-2 text-slate-400 transition hover:text-yellow-400">
+                                className="rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-600 transition hover:text-yellow-600">
                                 {user.isActive ? (
                                   <UserX className="h-3.5 w-3.5" />
                                 ) : (
@@ -376,14 +376,14 @@ const AdminPanel = ({ currentUser, onNotification }) => {
                               </button>
 
                               {canManageUsers && (
-                                <button type="button" onClick={() => deleteUser(user.id)} title="Delete user" className="rounded-lg border border-slate-800 bg-slate-900 p-2 text-slate-400 transition hover:text-red-400">
+                                <button type="button" onClick={() => deleteUser(user.id)} title="Delete user" className="rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-600 transition hover:text-red-600">
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </button>
                               )}
 
                             </>
                           ) : (
-                            <span className="text-[12px] text-slate-600">
+                            <span className="text-xs text-slate-600">
                               View only
                             </span>
                           )}
@@ -409,17 +409,17 @@ const AdminPanel = ({ currentUser, onNotification }) => {
 
         {/* SMS CONFIGURATION */}
         {activeSection === "sms" && (
-          <section className="rounded-2xl border border-slate-800 bg-slate-950/70">
-            <div className="border-b border-slate-800 p-5">
+          <section className="rounded-2xl border border-slate-200 bg-white">
+            <div className="border-b border-slate-200 p-5">
               <div className="flex items-center gap-3">
                 <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-2.5">
-                  <MessageSquare className="h-5 w-5 text-emerald-400" />
+                  <MessageSquare className="h-5 w-5 text-emerald-600" />
                 </div>
                 <div>
-                  <h2 className="font-semibold text-white">
+                  <h2 className="font-semibold text-slate-900">
                     SMS Alert Configuration
                   </h2>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-slate-600">
                     Configure automatic SMS notifications.
                   </p>
                 </div>
@@ -442,31 +442,31 @@ const AdminPanel = ({ currentUser, onNotification }) => {
               </div>
 
               <div className="space-y-5">
-                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
-                  <label className="text-sm font-semibold text-slate-200">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                  <label className="text-sm font-semibold text-slate-800">
                     Sender Name
                   </label>
-                  <input value={smsConfig.senderName} onChange={(e) => setSmsConfig((current) => ({ ...current, senderName: e.target.value,}))} className="mt-2 w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2.5 text-sm text-slate-200 outline-none focus:border-emerald-500/50"/>
+                  <input value={smsConfig.senderName} onChange={(e) => setSmsConfig((current) => ({ ...current, senderName: e.target.value,}))} className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-emerald-500/50"/>
                   <p className="mt-2 text-xs text-slate-600">
                     Name displayed as the SMS sender.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-semibold text-slate-200">
+                      <p className="text-sm font-semibold text-slate-800">
                         SMS Gateway
                       </p>
                       <p className="mt-1 text-xs text-slate-600">
                         TextBee gateway status
                       </p>
                     </div>
-                    <span className={`rounded-lg px-2.5 py-1 text-[13px] font-semibold ${ smsConnected ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-400" : "border border-yellow-500/20 bg-yellow-500/10 text-yellow-400" }`}>
+                    <span className={`rounded-lg px-2.5 py-1 text-sm font-semibold ${ smsConnected ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-600" : "border border-yellow-500/20 bg-yellow-500/10 text-yellow-600" }`}>
                       {smsConnected ? "CONNECTED" : "NOT CONNECTED"}
                     </span>
                   </div>
-                  <p className="mt-4 rounded-xl border border-slate-800 bg-slate-950 px-4 py-2.5 text-xs text-slate-500">
+                  <p className="mt-4 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600">
                     {smsConnected
                       ? gatewayDevice
                         ? `TextBee is connected and sending through ${gatewayDevice.name || gatewayDevice.id || "your phone"}${gatewayDevice.online ? "." : " (phone offline — messages queue until it reconnects)."}`
@@ -499,7 +499,7 @@ const AdminPanel = ({ currentUser, onNotification }) => {
         )}
 
         {/* Footer */}
-        <div className="flex flex-col gap-2 border-t border-slate-900 pt-4 text-[13px] text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-slate-100 pt-4 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <span>
             WildGuard · {canManageUsers ? "administrator" : "operator"} access
           </span>
@@ -513,14 +513,14 @@ const AdminPanel = ({ currentUser, onNotification }) => {
       {/* ADD / EDIT USER MODAL */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-[#09191d] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
               <div>
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-slate-900">
                   {editingUser ? "Edit user" : "Add user"}
                 </h2>
               </div>
-              <button type="button" onClick={() => { setShowModal(false); resetForm();}} className="rounded-lg p-2 text-slate-500 hover:bg-slate-800 hover:text-slate-200">
+              <button type="button" onClick={() => { setShowModal(false); resetForm();}} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-800">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -534,10 +534,10 @@ const AdminPanel = ({ currentUser, onNotification }) => {
               <AdminInput label={editingUser ? "Password (leave blank to keep)" : "Password"} type="password" value={formData.password} onChange={(e) => setFormData((current) => ({ ...current, password: e.target.value, }))} placeholder="Enter password" required={!editingUser}/>
 
               <div>
-                <label className="mb-2 block text-xs font-semibold text-slate-300">
+                <label className="mb-2 block text-xs font-semibold text-slate-700">
                   Role
                 </label>
-                <select value={formData.role} onChange={(e) => setFormData((current) => ({ ...current, role: e.target.value, }))} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2.5 text-sm text-slate-200 outline-none focus:border-emerald-500/50">
+                <select value={formData.role} onChange={(e) => setFormData((current) => ({ ...current, role: e.target.value, }))} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-emerald-500/50">
                   <option value="operator">Operator</option>
                   <option value="landowner">Landowner</option>
                   <option value="village_head">Village Head</option>
@@ -549,9 +549,9 @@ const AdminPanel = ({ currentUser, onNotification }) => {
 
               <AdminInput label="Location / Sector" value={formData.locationName} onChange={(e) => setFormData((current) => ({ ...current, locationName: e.target.value, }))} placeholder="Sector A1"/>
 
-              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <div>
-                  <p className="text-sm font-semibold text-slate-200">
+                  <p className="text-sm font-semibold text-slate-800">
                     SMS Alerts
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
@@ -562,7 +562,7 @@ const AdminPanel = ({ currentUser, onNotification }) => {
               </label>
 
               <div className="flex gap-3 pt-2">
-                <button type="button" onClick={() => { setShowModal(false); resetForm(); }} className="flex-1 rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 text-sm font-semibold text-slate-400 hover:bg-slate-800">
+                <button type="button" onClick={() => { setShowModal(false); resetForm(); }} className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-100">
                   Cancel
                 </button>
                 <button type="submit" className="flex-1 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-slate-950 hover:bg-emerald-400">
@@ -583,12 +583,12 @@ const AdminPanel = ({ currentUser, onNotification }) => {
 //reusable components
 const StatCard = ({ icon: Icon, label, value, danger = false,}) => {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+    <div className="rounded-2xl border border-slate-200 bg-white p-4">
       <div className={`flex h-9 w-9 items-center justify-center rounded-lg border ${ danger ? "border-red-500/20 bg-red-500/10" : "border-emerald-500/20 bg-emerald-500/10" }`}>
-        <Icon className={`h-4 w-4 ${ danger ? "text-red-400" : "text-emerald-400"}`}/>
+        <Icon className={`h-4 w-4 ${ danger ? "text-red-600" : "text-emerald-600"}`}/>
       </div>
-      <p className="mt-3 text-[13px] text-slate-400">{label}</p>
-      <p className={`mt-1 text-2xl font-semibold tabular-nums ${ danger ? "text-red-400" : "text-slate-100"}`}> {value}</p>
+      <p className="mt-3 text-sm text-slate-600">{label}</p>
+      <p className={`mt-1 text-2xl font-semibold tabular-nums ${ danger ? "text-red-600" : "text-slate-900"}`}> {value}</p>
     </div>
   );
 };
@@ -596,7 +596,7 @@ const StatCard = ({ icon: Icon, label, value, danger = false,}) => {
 const AdminTab = ({ active, onClick, icon: Icon, label,}) => {
   return (
     <button type="button" onClick={onClick} className={`flex shrink-0 items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition ${
-        active ? "bg-slate-800 text-white" : "text-slate-500 hover:bg-slate-900 hover:text-slate-300"}`}>
+        active ? "bg-slate-200 text-slate-900" : "text-slate-600 hover:bg-slate-100 hover:text-slate-700"}`}>
       <Icon className="h-4 w-4" />
       {label}
     </button>
@@ -611,26 +611,26 @@ const RoleBadge = ({ role }) => {
     village_head: "Village Head",
   };
   return (
-    <span className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[13px] font-semibold text-slate-300">{labels[role] || role} </span>
+    <span className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-sm font-semibold text-slate-700">{labels[role] || role} </span>
   );
 };
 
 const AdminInput = ({ label, type = "text", value, onChange, placeholder, required = false,}) => {
   return (
     <div>
-      <label className="mb-2 block text-xs font-semibold text-slate-300"> {label}</label>
-      <input type={type} value={value} onChange={onChange} placeholder={placeholder} required={required} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2.5 text-sm text-slate-200 outline-none placeholder:text-slate-700 focus:border-emerald-500/50"/>
+      <label className="mb-2 block text-xs font-semibold text-slate-700"> {label}</label>
+      <input type={type} value={value} onChange={onChange} placeholder={placeholder} required={required} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none placeholder:text-slate-500 focus:border-emerald-500/50"/>
     </div>
   );
 };
 
 const ToggleSetting = ({ label, description, enabled, onChange,}) => {
   return (
-    <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-      <div className="pr-4">            <p className="text-sm font-semibold text-slate-200">{label}</p>
-        <p className="mt-1 text-xs leading-5 text-slate-500">{description}</p>
+    <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <div className="pr-4">            <p className="text-sm font-semibold text-slate-800">{label}</p>
+        <p className="mt-1 text-xs leading-5 text-slate-600">{description}</p>
       </div>
-      <button type="button" onClick={() => onChange(!enabled)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${ enabled ? "bg-emerald-500" : "bg-slate-700"}`}>
+      <button type="button" onClick={() => onChange(!enabled)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${ enabled ? "bg-emerald-500" : "bg-slate-300"}`}>
         <span className={`absolute top-1 h-4 w-4 rounded-full bg-white transition ${ enabled ? "left-6" : "left-1"}`}/>
       </button>
 
@@ -640,14 +640,14 @@ const ToggleSetting = ({ label, description, enabled, onChange,}) => {
 
 const SecurityCard = ({ icon: Icon, title, description, children,}) => {
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5">
       <div className="mb-5 flex items-center gap-3">
         <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-2.5">
-          <Icon className="h-5 w-5 text-emerald-400" />
+          <Icon className="h-5 w-5 text-emerald-600" />
         </div>
         <div>
-          <h2 className="font-semibold text-white">{title}</h2>
-          <p className="mt-1 text-xs text-slate-500"> {description}</p>
+          <h2 className="font-semibold text-slate-900">{title}</h2>
+          <p className="mt-1 text-xs text-slate-600"> {description}</p>
         </div>
       </div>
       <div className="space-y-2"> {children}</div>
@@ -657,9 +657,9 @@ const SecurityCard = ({ icon: Icon, title, description, children,}) => {
 
 const SecurityRow = ({ label, value, danger = false,}) => {
   return (
-    <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
-      <span className="text-[13px] text-slate-400"> {label}</span>
-      <span className={`text-xs font-semibold ${ danger ? "text-red-400" : "text-emerald-400"}`}> {value}</span>
+    <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+      <span className="text-sm text-slate-600"> {label}</span>
+      <span className={`text-xs font-semibold ${ danger ? "text-red-600" : "text-emerald-600"}`}> {value}</span>
     </div>
   );
 };

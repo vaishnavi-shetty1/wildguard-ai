@@ -41,7 +41,7 @@ const NotificationDrawer = ({
         return (
           <AlertTriangle
             size={15}
-            className="text-red-400"
+            className="text-red-600"
           />
         );
 
@@ -49,7 +49,7 @@ const NotificationDrawer = ({
         return (
           <ShieldAlert
             size={15}
-            className="text-emerald-400"
+            className="text-emerald-600"
           />
         );
 
@@ -57,7 +57,7 @@ const NotificationDrawer = ({
         return (
           <CheckCircle2
             size={15}
-            className="text-blue-400"
+            className="text-blue-600"
           />
         );
 
@@ -65,7 +65,7 @@ const NotificationDrawer = ({
         return (
           <Radio
             size={15}
-            className="text-amber-400"
+            className="text-amber-600"
           />
         );
 
@@ -73,7 +73,7 @@ const NotificationDrawer = ({
         return (
           <ShieldAlert
             size={15}
-            className="text-emerald-400"
+            className="text-emerald-600"
           />
         );
     }
@@ -91,19 +91,19 @@ const NotificationDrawer = ({
 
       {/* DRAWER */}
 
-      <aside className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-slate-800 bg-slate-950 shadow-2xl">
+      <aside className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-2xl">
 
         {/* HEADER */}
 
-        <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
 
           <div>
 
-            <h2 className="text-sm font-semibold text-slate-100">
+            <h2 className="text-sm font-semibold text-slate-900">
               Notifications
             </h2>
 
-            <p className="mt-0.5 text-[13px] text-slate-500">
+            <p className="mt-0.5 text-sm text-slate-600">
               Detections, texts, and system messages
             </p>
 
@@ -112,7 +112,7 @@ const NotificationDrawer = ({
           <button
             type="button"
             onClick={onClose}
-            className="grid size-8 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-800 hover:text-slate-100"
+            className="grid size-8 place-items-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
           >
             <X size={17} />
           </button>
@@ -122,9 +122,9 @@ const NotificationDrawer = ({
         {/* ACTION BAR */}
 
         {notifications.length > 0 && (
-          <div className="flex items-center justify-between border-b border-slate-900 px-5 py-2.5">
+          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-2.5">
 
-            <span className="text-[13px] text-slate-500">
+            <span className="text-sm text-slate-600">
               {notifications.length} notification
               {notifications.length !== 1
                 ? "s"
@@ -134,7 +134,7 @@ const NotificationDrawer = ({
             <button
               type="button"
               onClick={onClearAll}
-              className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium text-slate-500 transition hover:bg-red-500/10 hover:text-red-400"
+              className="flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-slate-600 transition hover:bg-red-500/10 hover:text-red-600"
             >
               <Trash2 size={12} />
               Clear all
@@ -154,15 +154,15 @@ const NotificationDrawer = ({
               <div className="mb-4 grid size-14 place-items-center rounded-2xl border border-emerald-500/20 bg-emerald-500/10">
                 <CheckCircle2
                   size={25}
-                  className="text-emerald-400"
+                  className="text-emerald-600"
                 />
               </div>
 
-              <h3 className="text-sm font-semibold text-slate-200">
+              <h3 className="text-sm font-semibold text-slate-800">
                 All clear
               </h3>
 
-              <p className="mt-1 max-w-xs text-xs leading-5 text-slate-500">
+              <p className="mt-1 max-w-xs text-xs leading-5 text-slate-600">
                 Nothing to report right now.
               </p>
 
@@ -177,7 +177,7 @@ const NotificationDrawer = ({
 
                   <div key={group.label}>
 
-                    <p className="border-b border-slate-900 bg-slate-900/20 px-5 py-2 text-[12px] font-semibold text-slate-400">
+                    <p className="border-b border-slate-100 bg-slate-100 px-5 py-2 text-xs font-semibold text-slate-600">
                       {group.label}
                     </p>
 
@@ -186,9 +186,9 @@ const NotificationDrawer = ({
 
                         <div
                           key={notification.id}
-                          className={`relative border-b border-slate-900 ${
+                          className={`relative border-b border-slate-100 ${
                             !notification.read
-                              ? "bg-slate-900/30"
+                              ? "bg-slate-100"
                               : ""
                           }`}
                         >
@@ -200,12 +200,12 @@ const NotificationDrawer = ({
                                 notification.id
                               )
                             }
-                            className="flex w-full gap-3 px-5 py-4 pr-12 text-left transition hover:bg-slate-900/70"
+                            className="flex w-full gap-3 px-5 py-4 pr-12 text-left transition hover:bg-slate-100"
                           >
 
                             {/* ICON */}
 
-                            <div className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl border border-slate-800 bg-slate-900">
+                            <div className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl border border-slate-200 bg-slate-50">
                               {getIcon(
                                 notification.type
                               )}
@@ -217,7 +217,7 @@ const NotificationDrawer = ({
 
                               <div className="flex items-start justify-between gap-3">
 
-                                <p className="text-xs font-semibold text-slate-200">
+                                <p className="text-xs font-semibold text-slate-800">
                                   {notification.title}
                                 </p>
 
@@ -227,20 +227,20 @@ const NotificationDrawer = ({
 
                               </div>
 
-                              <p className="mt-1 text-[14px] leading-5 text-slate-500">
+                              <p className="mt-1 text-sm leading-5 text-slate-600">
                                 {notification.message}
                               </p>
 
                               <div className="mt-2 flex flex-wrap gap-2">
 
                                 {notification.location && (
-                                  <span className="rounded-md bg-slate-900 px-1.5 py-1 text-[12px] text-slate-500">
+                                  <span className="rounded-md bg-slate-50 px-1.5 py-1 text-xs text-slate-600">
                                     {notification.location}
                                   </span>
                                 )}
 
                                 {notification.alertLevel && (
-                                  <span className="rounded-md bg-red-500/10 px-1.5 py-1 text-[12px] font-semibold text-red-400">
+                                  <span className="rounded-md bg-red-500/10 px-1.5 py-1 text-xs font-semibold text-red-600">
                                     {notification.alertLevel}
                                   </span>
                                 )}
@@ -248,7 +248,7 @@ const NotificationDrawer = ({
                               </div>
 
                               {notification.timestamp && (
-                                <p className="mt-2 text-[12px] text-slate-500">
+                                <p className="mt-2 text-xs text-slate-600">
                                   {formatDateTime(notification.timestamp)}
                                 </p>
                               )}
@@ -266,7 +266,7 @@ const NotificationDrawer = ({
                             }
                             title="Delete notification"
                             aria-label={`Delete ${notification.title}`}
-                            className="absolute right-3 top-3 grid size-7 place-items-center rounded-lg text-slate-600 transition hover:bg-red-500/10 hover:text-red-400"
+                            className="absolute right-3 top-3 grid size-7 place-items-center rounded-lg text-slate-600 transition hover:bg-red-500/10 hover:text-red-600"
                           >
                             <Trash2 size={14} />
                           </button>

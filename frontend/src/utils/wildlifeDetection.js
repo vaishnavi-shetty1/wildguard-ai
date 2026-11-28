@@ -12,8 +12,8 @@
 export {
   predictWildlife,
   runDetection,
-  runTeachableDetection,
   getModelInfo,
   DETECTION_SPECIES,
   getSpeciesMeta,
+  resetDetectionState,
 } from "./detectionModel";

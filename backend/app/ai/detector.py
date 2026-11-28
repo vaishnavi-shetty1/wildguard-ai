@@ -18,9 +18,86 @@ DEFAULT_IMGSZ = 640
 
 TARGET_SPECIES = ("elephant", "tiger", "leopard")
 
+# The actual class ordering that best.pt was trained with:
+# {0: 'Elephant', 1: 'Leopard', 2: 'Tiger'}
+# Used to map a species name back to its integer class id when the
+# ONNX refiner overrides the YOLO detection (must stay in sync with the
+# model's names dict, NOT a hardcoded assumption).
+def _species_to_class_id(model_names: dict, species: str) -> int:
+    """Return the class id for a species name from the model's names dict."""
+    lower = species.strip().lower()
+    for idx, name in model_names.items():
+        if str(name).strip().lower() == lower:
+            return int(idx)
+    # Fallback: 0 (unknown mapping)
+    return 0
+
 _lock = threading.Lock()
 _model = None
 _model_path = None
+
+# ---------------------------------------------------------------------------
+# Elephant verifier
+#
+# best.pt sometimes labels elephants as "tiger". The COCO-pretrained
+# yolov8n has a very reliable "elephant" class (and no tiger/leopard),
+# so it is used as a second opinion: when it sees an elephant overlapping
+# a best.pt box, that box is relabelled as elephant. Conversely, a
+# best.pt "elephant" with no COCO elephant nearby is left untouched.
+# ---------------------------------------------------------------------------
+VERIFIER_PATH = MODEL_DIR / "yolov8n.pt"
+VERIFIER_CONF = 0.35
+VERIFIER_IOU_MATCH = 0.30
+_verifier = None
+_verifier_failed = False
+
+
+def _load_verifier():
+    global _verifier, _verifier_failed
+    if _verifier is not None or _verifier_failed:
+        return _verifier
+    with _lock:
+        if _verifier is None and not _verifier_failed:
+            if not VERIFIER_PATH.is_file():
+                _verifier_failed = True
+                return None
+            try:
+                _verifier = YOLO(str(VERIFIER_PATH))
+            except Exception:
+                _verifier_failed = True
+    return _verifier
+
+
+def _iou(a, b) -> float:
+    x1, y1 = max(a[0], b[0]), max(a[1], b[1])
+    x2, y2 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    if inter <= 0:
+        return 0.0
+    area_a = (a[2] - a[0]) * (a[3] - a[1])
+    area_b = (b[2] - b[0]) * (b[3] - b[1])
+    return inter / (area_a + area_b - inter + 1e-9)
+
+
+def _coco_elephant_boxes(image_bgr) -> list[tuple[list[float], float]]:
+    verifier = _load_verifier()
+    if verifier is None:
+        return []
+    elephant_ids = [k for k, v in verifier.names.items() if v == "elephant"]
+    if not elephant_ids:
+        return []
+    res = verifier.predict(
+        image_bgr,
+        conf=VERIFIER_CONF,
+        classes=elephant_ids,
+        imgsz=DEFAULT_IMGSZ,
+        verbose=False,
+    )
+    if not res or res[0].boxes is None or len(res[0].boxes) == 0:
+        return []
+    boxes = res[0].boxes.xyxy.cpu().numpy().tolist()
+    confs = res[0].boxes.conf.cpu().numpy().tolist()
+    return list(zip(boxes, confs))
 
 
 def _resolve_model_path() -> str:
@@ -98,7 +175,7 @@ def decode_image_b64(data: str) -> np.ndarray:
 
 def run_detection(
     image_bgr,
-    conf: float = 0.25,
+    conf: float = 0.40,
     iou: float = 0.45,
     max_detections: int = 20,
     draw: bool = False,
@@ -126,6 +203,7 @@ def run_detection(
         confs = result.boxes.conf.cpu().numpy()
 
         refine = species_model_available()
+        elephants = _coco_elephant_boxes(image_bgr)
         order = confs.argsort()[::-1][:max_detections]
         for idx in order:
             box = [round(float(v), 1) for v in xyxy[idx]]
@@ -141,7 +219,21 @@ def run_detection(
                     refined = classify_crop_bgr(image_bgr[y1:y2, x1:x2])
                     species = refined["species"]
                     confidence = refined["confidence"]
-                    class_id = ["elephant", "tiger", "leopard"].index(species)
+                    # Derive class_id from the model's actual names dict
+                    # so the index always matches the checkpoint's class ordering.
+                    class_id = _species_to_class_id(names, species)
+
+            # Elephant cross-check: correct best.pt's elephant->tiger/leopard
+            # confusion when the COCO model clearly sees an elephant here.
+            if species != "elephant" and elephants:
+                best = max(
+                    ((_iou(box, eb), ec) for eb, ec in elephants),
+                    key=lambda t: t[0],
+                )
+                if best[0] >= VERIFIER_IOU_MATCH:
+                    species = "elephant"
+                    confidence = round(max(confidence, float(best[1])), 4)
+                    class_id = _species_to_class_id(names, "elephant")
 
             detections.append(
                 {

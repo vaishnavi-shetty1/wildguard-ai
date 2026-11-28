@@ -149,54 +149,54 @@ const StakeholderPortal = ({ currentUser, onNotification }) => {
   const getLevelStyle = (level) => {
     switch (level) {
       case "CRITICAL":
-        return "border-red-500/30 bg-red-500/10 text-red-400";
+        return "border-red-500/30 bg-red-500/10 text-red-600";
 
       case "HIGH":
-        return "border-orange-500/30 bg-orange-500/10 text-orange-400";
+        return "border-orange-500/30 bg-orange-500/10 text-orange-600";
 
       case "MEDIUM":
-        return "border-yellow-500/30 bg-yellow-500/10 text-yellow-400";
+        return "border-yellow-500/30 bg-yellow-500/10 text-yellow-600";
 
       default:
-        return "border-emerald-500/30 bg-emerald-500/10 text-emerald-400";
+        return "border-emerald-500/30 bg-emerald-500/10 text-emerald-600";
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#071417] px-4 py-6 text-slate-100 md:px-6">
+    <div className="min-h-screen bg-slate-50 px-4 py-6 text-slate-900 md:px-6">
       <div className="mx-auto max-w-7xl space-y-6">
 
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">
             {portalTitle}
           </h1>
 
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
             {portalDescription}
           </p>
 
-          <p className="mt-2 flex items-center gap-1.5 text-[13px] text-slate-500">
+          <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-600">
             <MapPin className="h-3.5 w-3.5" />
             {locationName}
           </p>
         </div>
 
         {/* SOS Emergency Section */}
-        <div className="overflow-hidden rounded-2xl border border-red-500/20 bg-linear-to-r from-red-950/30 via-slate-950/80 to-slate-950/80">
+        <div className="overflow-hidden rounded-2xl border border-red-500/20 bg-linear-to-r from-red-50 via-white to-white">
           <div className="flex flex-col gap-5 p-6 lg:flex-row lg:items-center lg:justify-between">
 
             <div className="flex gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-red-500/30 bg-red-500/10 text-red-400">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-red-500/30 bg-red-500/10 text-red-600">
                 <Siren className="h-7 w-7" />
               </div>
 
               <div>
-                <h2 className="text-xl font-semibold text-white">
+                <h2 className="text-xl font-semibold text-slate-900">
                   Emergency SOS
                 </h2>
 
-                <p className="mt-1 max-w-xl text-sm leading-6 text-slate-400">
+                <p className="mt-1 max-w-xl text-sm leading-6 text-slate-600">
                   Only use this if someone is in danger right now. It alerts the response team and everyone registered to this area.
                 </p>
               </div>
@@ -235,17 +235,17 @@ const StakeholderPortal = ({ currentUser, onNotification }) => {
             return (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5"
+                className="rounded-2xl border border-slate-200 bg-white p-5"
               >
                 <div className="flex items-center justify-between">
-                  <p className="text-[13px] text-slate-400">
+                  <p className="text-sm text-slate-600">
                     {stat.label}
                   </p>
 
-                  <Icon className="h-4 w-4 text-slate-500" />
+                  <Icon className="h-4 w-4 text-slate-600" />
                 </div>
 
-                <p className="mt-3 text-xl font-semibold capitalize tabular-nums text-slate-100">
+                <p className="mt-3 text-xl font-semibold capitalize tabular-nums text-slate-900">
                   {stat.value}
                 </p>
               </div>
@@ -257,30 +257,30 @@ const StakeholderPortal = ({ currentUser, onNotification }) => {
         <div className="grid grid-cols-1 gap-6">
 
           {/* Alerts */}
-          <section className="rounded-2xl border border-slate-800 bg-slate-950/70">
+          <section className="rounded-2xl border border-slate-200 bg-white">
 
-            <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
               <div>
-                <h2 className="font-semibold text-white">
+                <h2 className="font-semibold text-slate-900">
                   Recent alerts
                 </h2>
 
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-600">
                   The last few detections from the cameras
                 </p>
               </div>
 
               {detections.length > 0 && (
-                <div className="flex items-center gap-2 text-xs text-emerald-400">
+                <div className="flex items-center gap-2 text-xs text-emerald-600">
                   <span className="h-2 w-2 rounded-full bg-emerald-400" />
                   Live
                 </div>
               )}
             </div>
 
-            <div className="divide-y divide-slate-800">
+            <div className="divide-y divide-slate-200">
               {recentAlerts.length === 0 && (
-                <p className="px-5 py-10 text-center text-sm text-slate-500">
+                <p className="px-5 py-10 text-center text-sm text-slate-600">
                   No detections yet. Alerts appear here once the cameras spot something.
                 </p>
               )}
@@ -288,31 +288,31 @@ const StakeholderPortal = ({ currentUser, onNotification }) => {
               {recentAlerts.map((alert) => (
                 <div
                   key={alert.id}
-                  className="p-5 transition-colors hover:bg-slate-900/40"
+                  className="p-5 transition-colors hover:bg-slate-100"
                 >
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
 
                     <div className="flex gap-3">
-                      <div className="mt-1 rounded-lg border border-slate-800 bg-slate-900 p-2">
+                      <div className="mt-1 rounded-lg border border-slate-200 bg-slate-50 p-2">
                         <AlertTriangle
                           className={`h-5 w-5 ${
                             alert.level === "HIGH"
-                              ? "text-orange-400"
+                              ? "text-orange-600"
                               : alert.level === "MEDIUM"
-                              ? "text-yellow-400"
-                              : "text-emerald-400"
+                              ? "text-yellow-600"
+                              : "text-emerald-600"
                           }`}
                         />
                       </div>
 
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-semibold text-slate-100">
+                          <h3 className="font-semibold text-slate-900">
                             {alert.species}
                           </h3>
 
                           <span
-                            className={`rounded-full border px-2 py-0.5 text-[12px] font-medium ${getLevelStyle(
+                            className={`rounded-full border px-2 py-0.5 text-xs font-medium ${getLevelStyle(
                               alert.level
                             )}`}
                           >
@@ -320,7 +320,7 @@ const StakeholderPortal = ({ currentUser, onNotification }) => {
                           </span>
                         </div>
 
-                        <div className="mt-1 flex flex-wrap gap-3 text-xs text-slate-500">
+                        <div className="mt-1 flex flex-wrap gap-3 text-xs text-slate-600">
                           <span className="flex items-center gap-1">
                             <MapPin className="h-3.5 w-3.5" />
                             {alert.location}
@@ -329,17 +329,17 @@ const StakeholderPortal = ({ currentUser, onNotification }) => {
                           <span>{alert.time}</span>
                         </div>
 
-                        <p className="mt-3 text-sm leading-6 text-slate-400">
+                        <p className="mt-3 text-sm leading-6 text-slate-600">
                           {alert.message}
                         </p>
                       </div>
                     </div>
 
                     <span
-                      className={`rounded-full px-2.5 py-1 text-[13px] font-semibold ${
+                      className={`rounded-full px-2.5 py-1 text-sm font-semibold ${
                         alert.status === "Active"
-                          ? "bg-orange-500/10 text-orange-400"
-                          : "bg-emerald-500/10 text-emerald-400"
+                          ? "bg-orange-500/10 text-orange-600"
+                          : "bg-emerald-500/10 text-emerald-600"
                       }`}
                     >
                       {alert.status}
@@ -353,18 +353,18 @@ const StakeholderPortal = ({ currentUser, onNotification }) => {
         </div>
 
         {/* Message Section */}
-        <section className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5">
           <div className="mb-5 flex items-center gap-3">
-            <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-2 text-emerald-400">
+            <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-2 text-emerald-600">
               <MessageSquare className="h-5 w-5" />
             </div>
 
             <div>
-              <h2 className="font-semibold text-white">
+              <h2 className="font-semibold text-slate-900">
                 Message WildGuard
               </h2>
 
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 Tell the operations team about a sighting or a concern
               </p>
             </div>
@@ -376,12 +376,12 @@ const StakeholderPortal = ({ currentUser, onNotification }) => {
               onChange={(e) => setMessage(e.target.value)}
               rows={4}
               placeholder="What did you see, and where?"
-              className="w-full resize-none rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 text-sm text-slate-200 outline-none placeholder:text-slate-600 focus:border-emerald-500/50"
+              className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none placeholder:text-slate-500 focus:border-emerald-500/50"
             />
 
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               {messageSent ? (
-                <span className="flex items-center gap-2 text-xs text-emerald-400">
+                <span className="flex items-center gap-2 text-xs text-emerald-600">
                   <CheckCircle2 className="h-4 w-4" />
                   Message sent.
                 </span>
@@ -403,7 +403,7 @@ const StakeholderPortal = ({ currentUser, onNotification }) => {
         </section>
 
         {/* Footer */}
-        <div className="flex flex-col gap-2 border-t border-slate-900 pt-4 text-[13px] text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-slate-100 pt-4 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <span>WildGuard · community safety</span>
 
           <span>

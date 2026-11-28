@@ -4,7 +4,7 @@ import {ArrowRight,Eye,EyeOff,AlertCircle,CheckCircle2} from "lucide-react";
 import AuthLayout from "../components/AuthLayout";
 import { loginUser } from "../api";
 
-const inputClass = "w-full rounded-[12px] border border-[#94aaa133] bg-white/3 px-3.5 py-3 text-sm text-[#f3f7f5] outline-none placeholder:text-[#cadcd67a] focus:border-[#7aebb0bf] focus:bg-white/5 focus:ring-4 focus:ring-[#4abf7f1f]";
+const inputClass = "w-full rounded-[12px] border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/15";
 
 const Login = () => {
 
@@ -83,7 +83,7 @@ const Login = () => {
 
       {/* ERROR */}
       {error && (
-        <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-xs text-red-300">
+        <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-xs text-red-600">
           <AlertCircle size={16} className="mt-0.5 shrink-0"/>
           <span>{error}</span>
         </div>
@@ -91,7 +91,7 @@ const Login = () => {
 
       {/* SUCCESS */}
       {success && (
-        <div className="mb-4 flex items-start gap-2 rounded-xl border border-emerald-400/20 bg-emerald-500/10 p-3 text-xs text-emerald-300">
+        <div className="mb-4 flex items-start gap-2 rounded-xl border border-emerald-400/20 bg-emerald-500/10 p-3 text-xs text-emerald-600">
           <CheckCircle2 size={16} className="mt-0.5 shrink-0"/>
           <span>{success}</span>
         </div>
@@ -100,17 +100,17 @@ const Login = () => {
       {/* LOGIN FORM */}
       <form onSubmit={submit} className="flex flex-col gap-4">
         {/* Email */}
-        <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#ecfef5]">
+        <label className="flex flex-col gap-1.5 text-sm font-semibold text-slate-800">
           <span>Email address</span>
           <input className={inputClass} type="email" name="email" placeholder="you@wildguard.org" value={formData.email} onChange={update} autoComplete="email" required/>
         </label>
 
         {/* Password */}
-        <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#ecfef5]">
+        <label className="flex flex-col gap-1.5 text-sm font-semibold text-slate-800">
           <span>Password</span>
           <div className="relative">
             <input className={`${inputClass} pr-11`} type={showPassword ? "text" : "password"} name="password" placeholder="Enter your password" value={formData.password} onChange={update} autoComplete="current-password" required/>
-            <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-[#e0efe9d9] hover:text-white" aria-label={showPassword ? "Hide password" : "Show password"}>
+            <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-slate-600 hover:text-slate-900" aria-label={showPassword ? "Hide password" : "Show password"}>
               {showPassword ? (
                 <EyeOff size={17} />
               ) : (
@@ -137,18 +137,18 @@ const Login = () => {
       </form>
 
       {/* REGISTER */}
-      <div className="mt-5 flex justify-center gap-2 text-xs text-[#cce4dcb3]">
+      <div className="mt-5 flex justify-center gap-2 text-xs text-slate-600">
         <span>
           Don't have an account?
         </span>
-        <button type="button" onClick={() => navigate("/register")} className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-[#d7f7e4] hover:text-[#7fe6b4]">
+        <button type="button" onClick={() => navigate("/register")} className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-emerald-700 hover:text-emerald-600">
           Create an account
         </button>
       </div>
 
       {/* DEMO LOGIN */}
-      <div className="mt-5 border-t border-white/5 pt-4">
-        <p className="mb-2 text-center text-[12px] text-[#9fb8b0]">
+      <div className="mt-5 border-t border-slate-200 pt-4">
+        <p className="mb-2 text-center text-xs text-slate-600">
           Try a demo account — clicking one fills the form.
         </p>
 
@@ -170,11 +170,11 @@ const Login = () => {
 //demo login 
 const DemoLogin = ({label,email,password,onSelect}) => {
   return (
-    <button type="button" onClick={() => onSelect(email, password)} className="rounded-[10px] border border-[#8cb3a426] bg-white/3 px-2.5 py-2 text-left transition hover:border-[#7fe6b466] hover:bg-white/5">
-      <span className="block text-[13px] font-semibold text-[#edfdf5]">
+    <button type="button" onClick={() => onSelect(email, password)} className="rounded-[10px] border border-slate-200 bg-slate-50 px-2.5 py-2 text-left transition hover:border-emerald-500/40 hover:bg-slate-100">
+      <span className="block text-sm font-semibold text-slate-900">
         {label}
       </span>
-      <span className="block truncate text-[11px] text-[#9fb8b0]">
+      <span className="block truncate text-2xs text-slate-600">
         {email}
       </span>
     </button>

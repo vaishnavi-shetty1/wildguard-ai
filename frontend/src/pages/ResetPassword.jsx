@@ -4,7 +4,7 @@ import { ArrowRight, Eye, EyeOff, AlertCircle, CheckCircle2, ShieldAlert } from 
 import AuthLayout from "../components/AuthLayout";
 import { resetPassword } from "../api";
 
-const inputClass = "w-full rounded-[12px] border border-[#94aaa133] bg-white/3 px-3.5 py-3 text-sm text-[#f3f7f5] outline-none placeholder:text-[#cadcd67a] focus:border-[#7aebb0bf] focus:bg-white/5 focus:ring-4 focus:ring-[#4abf7f1f]";
+const inputClass = "w-full rounded-[12px] border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/15";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -60,7 +60,7 @@ const ResetPassword = () => {
   if (!token) {
     return (
       <AuthLayout title="Link missing" description="This page needs a reset link to work.">
-        <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-500/10 p-4 text-sm text-amber-200">
+        <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-500/10 p-4 text-sm text-amber-700">
           <ShieldAlert size={18} className="mt-0.5 shrink-0" />
           <span>Open the link from your reset email, or request a new one.</span>
         </div>
@@ -85,7 +85,7 @@ const ResetPassword = () => {
       }
     >
       {error && (
-        <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-xs text-red-300">
+        <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-xs text-red-600">
           <AlertCircle size={16} className="mt-0.5 shrink-0" />
           <span>{error}</span>
         </div>
@@ -93,7 +93,7 @@ const ResetPassword = () => {
 
       {success ? (
         <>
-          <div className="flex items-start gap-3 rounded-xl border border-emerald-400/20 bg-emerald-500/10 p-4 text-sm text-emerald-200">
+          <div className="flex items-start gap-3 rounded-xl border border-emerald-400/20 bg-emerald-500/10 p-4 text-sm text-emerald-700">
             <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
             <span>{success}</span>
           </div>
@@ -108,7 +108,7 @@ const ResetPassword = () => {
         </>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-4">
-          <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#ecfef5]">
+          <label className="flex flex-col gap-1.5 text-sm font-semibold text-slate-800">
             <span>New password</span>
             <div className="relative">
               <input
@@ -125,7 +125,7 @@ const ResetPassword = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-[#e0efe9d9] hover:text-white"
+                className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-slate-600 hover:text-slate-900"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -133,7 +133,7 @@ const ResetPassword = () => {
             </div>
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#ecfef5]">
+          <label className="flex flex-col gap-1.5 text-sm font-semibold text-slate-800">
             <span>Confirm new password</span>
             <input
               className={inputClass}
@@ -168,7 +168,7 @@ const ResetPassword = () => {
           <button
             type="button"
             onClick={() => navigate("/forgot-password")}
-            className="cursor-pointer border-0 bg-transparent text-xs font-semibold text-[#cce4dcb3] hover:text-[#d7f7e4]"
+            className="cursor-pointer border-0 bg-transparent text-xs font-semibold text-slate-600 hover:text-emerald-700"
           >
             Need a new link?
           </button>

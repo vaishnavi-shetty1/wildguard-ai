@@ -16,7 +16,7 @@ import {
   Cpu,
 } from "lucide-react";
 
-import { predictWildlife, getModelInfo } from "../utils/wildlifeDetection";
+import { predictWildlife, getModelInfo, resetDetectionState } from "../utils/wildlifeDetection";
 import { useRoboflowStream } from "../hooks/useRoboflowStream";
 
 const SPECIES_COLORS = {
@@ -400,6 +400,9 @@ const LiveMonitor = ({
           null;
       }
 
+      // Reset consecutive-frame state so the next scan starts clean.
+      resetDetectionState();
+
       // Scanning stopped: nothing is being verified any more.
       setPrediction(null);
 
@@ -412,6 +415,9 @@ const LiveMonitor = ({
 
     setIsScanning(true);
     setScanError("");
+    // Always start a fresh confirmation window.
+    resetDetectionState();
+
 
     /*
      * Cloud inference needs no polling: the WebRTC session started by
@@ -423,10 +429,8 @@ const LiveMonitor = ({
     }
 
     /*
-     * Run AI prediction every 3 seconds.
-     *
-     * Do NOT run the model on every video frame
-     * because it can overload the laptop.
+     * Poll fast; scanInFlightRef skips ticks while a request is still
+     * pending, so scans run back-to-back without piling up.
      */
 
     runPrediction();
@@ -434,7 +438,7 @@ const LiveMonitor = ({
     scanIntervalRef.current =
       setInterval(() => {
         runPrediction();
-      }, 3000);
+      }, 400);
   };
 
   // --------------------------------------------------
@@ -553,16 +557,16 @@ const LiveMonitor = ({
 
       <div>
         <div className="flex items-center gap-2">
-          <div className="grid size-10 place-items-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
+          <div className="grid size-10 place-items-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-600">
             <Scan size={20} />
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-slate-100">
+            <h2 className="text-xl font-semibold text-slate-900">
               Live monitor
             </h2>
 
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Point your camera at a trail and WildGuard will label whatever walks past.
             </p>
           </div>
@@ -571,7 +575,7 @@ const LiveMonitor = ({
 
       {/* CAMERA */}
 
-      <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
 
         <div className="relative aspect-video bg-black">
 
@@ -592,14 +596,14 @@ const LiveMonitor = ({
           )}
 
           {!cameraState?.isActive && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-white">
 
               <CameraOff
                 size={45}
                 className="mb-4 text-slate-600"
               />
 
-              <p className="mb-4 text-sm text-slate-400">
+              <p className="mb-4 text-sm text-slate-600">
                 Your camera is off
               </p>
 
@@ -618,11 +622,11 @@ const LiveMonitor = ({
           {/* CAMERA STATUS */}
 
           {cameraState?.isActive && (
-            <div className="absolute left-3 top-3 flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-slate-950/80 px-3 py-2 backdrop-blur">
+            <div className="absolute left-3 top-3 flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-white/90 px-3 py-2 backdrop-blur">
 
               <span className="size-2 rounded-full bg-emerald-400" />
 
-              <span className="text-[13px] font-medium text-emerald-400">
+              <span className="text-sm font-medium text-emerald-600">
                 Live
               </span>
 
@@ -633,15 +637,15 @@ const LiveMonitor = ({
 
         {/* CAMERA CONTROLS */}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 p-4">
 
           <div>
-            <p className="text-xs font-semibold text-slate-200">
+            <p className="text-xs font-semibold text-slate-800">
               {cameraState?.cameraName ||
                 "No camera connected"}
             </p>
 
-            <p className="text-[13px] text-slate-500">
+            <p className="text-sm text-slate-600">
               {isScanning
                 ? isCloudProvider
                   ? roboflow.status === "streaming"
@@ -657,7 +661,7 @@ const LiveMonitor = ({
             {/* INFERENCE PROVIDER */}
 
             {cameraState?.isActive && roboflowSupported && (
-              <div className="flex items-center rounded-lg border border-slate-800 bg-slate-900 p-1">
+              <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-1">
                 {[
                   {
                     id: "local",
@@ -687,7 +691,7 @@ const LiveMonitor = ({
                       className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition ${
                         isActiveProvider
                           ? "bg-emerald-500 text-emerald-950"
-                          : "text-slate-400 hover:text-slate-200"
+                          : "text-slate-600 hover:text-slate-800"
                       }`}
                     >
                       <Icon size={13} />
@@ -706,7 +710,7 @@ const LiveMonitor = ({
                 }
                 className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition ${
                   isScanning
-                    ? "bg-red-500/10 text-red-400 border border-red-500/20"
+                    ? "bg-red-500/10 text-red-600 border border-red-500/20"
                     : "bg-emerald-500 text-slate-950"
                 }`}
               >
@@ -728,7 +732,7 @@ const LiveMonitor = ({
               <button
                 type="button"
                 onClick={stopCamera}
-                className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-800"
+                className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
               >
                 Turn off camera
               </button>
@@ -747,10 +751,10 @@ const LiveMonitor = ({
 
           <AlertTriangle
             size={18}
-            className="shrink-0 text-red-400"
+            className="shrink-0 text-red-600"
           />
 
-          <p className="text-xs text-red-300">
+          <p className="text-xs text-red-600">
             {cameraError ||
               cameraState.error}
           </p>
@@ -765,15 +769,15 @@ const LiveMonitor = ({
 
           <AlertTriangle
             size={18}
-            className="mt-0.5 shrink-0 text-red-400"
+            className="mt-0.5 shrink-0 text-red-600"
           />
 
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-red-300">
+            <p className="text-xs font-semibold text-red-600">
               Inference failed — nothing is being scanned
             </p>
 
-            <p className="mt-1 text-[13px] leading-4 text-red-200/70">
+            <p className="mt-1 text-sm leading-4 text-red-700/70">
               {scanError}
             </p>
           </div>
@@ -788,15 +792,15 @@ const LiveMonitor = ({
 
           <Cloud
             size={18}
-            className="mt-0.5 shrink-0 text-amber-400"
+            className="mt-0.5 shrink-0 text-amber-600"
           />
 
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-amber-300">
+            <p className="text-xs font-semibold text-amber-700">
               Roboflow stream stopped
             </p>
 
-            <p className="mt-1 text-[13px] leading-4 text-amber-200/70">
+            <p className="mt-1 text-sm leading-4 text-amber-700/70">
               {roboflow.error}
             </p>
           </div>
@@ -812,16 +816,16 @@ const LiveMonitor = ({
           <div className="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
             <AlertTriangle
               size={18}
-              className="mt-0.5 shrink-0 text-amber-400"
+              className="mt-0.5 shrink-0 text-amber-600"
             />
 
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-amber-300">
+              <p className="text-xs font-semibold text-amber-700">
                 Loaded checkpoint cannot detect{" "}
                 {modelInfo.missing_target_species.join(", ")}
               </p>
 
-              <p className="mt-1 text-[13px] leading-4 text-amber-200/70">
+              <p className="mt-1 text-sm leading-4 text-amber-700/70">
                 {modelInfo.model} (
                 {modelInfo.num_classes} classes) has no
                 label for{" "}
@@ -841,29 +845,29 @@ const LiveMonitor = ({
 
       {/* AI PREDICTION */}
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5">
 
         <div className="mb-4 flex items-center justify-between">
 
           <div>
-            <h3 className="text-sm font-semibold text-slate-100">
+            <h3 className="text-sm font-semibold text-slate-900">
               Latest detection
             </h3>
 
-            <p className="text-[13px] text-slate-500">
+            <p className="text-sm text-slate-600">
               What the last frame contained
             </p>
           </div>
 
           {isScanning && (
-            <div className="flex items-center gap-2 text-emerald-400">
+            <div className="flex items-center gap-2 text-emerald-600">
 
               <Loader2
                 size={14}
                 className="animate-spin"
               />
 
-              <span className="text-[13px] font-medium">
+              <span className="text-sm font-medium">
                 Scanning
               </span>
 
@@ -877,16 +881,16 @@ const LiveMonitor = ({
 
             <div className="flex items-center gap-3">
 
-              <div className="grid size-10 place-items-center rounded-xl bg-emerald-500/10 text-emerald-400">
+              <div className="grid size-10 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600">
                 <CheckCircle2 size={21} />
               </div>
 
               <div>
-                <p className="text-lg font-semibold text-slate-100">
+                <p className="text-lg font-semibold text-slate-900">
                   {prediction.species}
                 </p>
 
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   {Math.round(prediction.confidence * 100)}% confident
                 </p>
               </div>
@@ -894,14 +898,14 @@ const LiveMonitor = ({
             </div>
 
             <div
-              className={`rounded-lg px-3 py-1.5 text-[13px] font-semibold ${
+              className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${
                 prediction.threatLevel ===
                 "HIGH"
-                  ? "bg-red-500/10 text-red-400"
+                  ? "bg-red-500/10 text-red-600"
                   : prediction.threatLevel ===
                     "MEDIUM"
-                  ? "bg-amber-500/10 text-amber-400"
-                  : "bg-emerald-500/10 text-emerald-400"
+                  ? "bg-amber-500/10 text-amber-600"
+                  : "bg-emerald-500/10 text-emerald-600"
               }`}
             >
               {capitalize(prediction.threatLevel)}
@@ -909,14 +913,14 @@ const LiveMonitor = ({
 
           </div>
         ) : (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 text-center">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-center">
 
             <Scan
               size={24}
               className="mx-auto mb-2 text-slate-600"
             />
 
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Nothing in frame yet. Detections show up here while you scan.
             </p>
 
