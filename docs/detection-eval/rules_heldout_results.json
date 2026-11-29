@@ -1,0 +1,305 @@
+{
+ "Today (one threshold 0.75)": {
+  "normal": {
+   "recall": 0.5178571428571429,
+   "neg_fp": 0.11148648648648649,
+   "per": {
+    "elephant": 0.375,
+    "tiger": 0.2222222222222222,
+    "leopard": 0.7346938775510204
+   },
+   "negfp": {
+    "Cat": 3,
+    "Dog": 5,
+    "Person": 3,
+    "Cheetah": 1,
+    "Cattle": 1,
+    "Horse": 2,
+    "Monkey": 3,
+    "Bear": 2,
+    "Fox": 2,
+    "Zebra": 4,
+    "Giraffe": 1,
+    "Goat": 1,
+    "Sheep": 1,
+    "Rhinoceros": 4
+   },
+   "n": [
+    112,
+    296
+   ]
+  },
+  "phone": {
+   "recall": 0.10714285714285714,
+   "neg_fp": 0.3277027027027027,
+   "per": {
+    "elephant": 0.0,
+    "tiger": 0.05555555555555555,
+    "leopard": 0.22448979591836735
+   },
+   "negfp": {
+    "Television": 7,
+    "Fox": 7,
+    "Monkey": 5,
+    "Giraffe": 2,
+    "Goat": 1,
+    "Person": 13,
+    "Deer": 8,
+    "Cat": 13,
+    "Cattle": 8,
+    "Sheep": 3,
+    "Bear": 4,
+    "Mobile phone": 3,
+    "Lion": 8,
+    "Horse": 7,
+    "Lynx": 2,
+    "Zebra": 2,
+    "Dog": 4
+   },
+   "n": [
+    112,
+    296
+   ]
+  }
+ },
+ "Per-species thresholds only": {
+  "normal": {
+   "recall": 0.375,
+   "neg_fp": 0.08783783783783784,
+   "per": {
+    "elephant": 0.10416666666666667,
+    "tiger": 0.2222222222222222,
+    "leopard": 0.673469387755102
+   },
+   "negfp": {
+    "Cat": 3,
+    "Dog": 2,
+    "Person": 2,
+    "Cheetah": 1,
+    "Cattle": 1,
+    "Horse": 1,
+    "Monkey": 3,
+    "Bear": 2,
+    "Fox": 2,
+    "Zebra": 4,
+    "Giraffe": 1,
+    "Goat": 1,
+    "Rhinoceros": 3
+   },
+   "n": [
+    112,
+    296
+   ]
+  },
+  "phone": {
+   "recall": 0.08035714285714286,
+   "neg_fp": 0.20608108108108109,
+   "per": {
+    "elephant": 0.0,
+    "tiger": 0.05555555555555555,
+    "leopard": 0.16326530612244897
+   },
+   "negfp": {
+    "Television": 4,
+    "Fox": 7,
+    "Goat": 1,
+    "Person": 8,
+    "Deer": 7,
+    "Cattle": 6,
+    "Sheep": 3,
+    "Cat": 6,
+    "Giraffe": 1,
+    "Lion": 6,
+    "Zebra": 1,
+    "Dog": 3,
+    "Horse": 4,
+    "Monkey": 2,
+    "Bear": 1,
+    "Mobile phone": 1
+   },
+   "n": [
+    112,
+    296
+   ]
+  }
+ },
+ "+ COCO veto (rejected)": {
+  "normal": {
+   "recall": 0.5178571428571429,
+   "neg_fp": 0.030405405405405407,
+   "per": {
+    "elephant": 0.8125,
+    "tiger": 0.1111111111111111,
+    "leopard": 0.3469387755102041
+   },
+   "negfp": {
+    "Cat": 1,
+    "Person": 1,
+    "Cattle": 1,
+    "Monkey": 1,
+    "Fox": 1,
+    "Zebra": 1,
+    "Rhinoceros": 3
+   },
+   "n": [
+    112,
+    296
+   ]
+  },
+  "phone": {
+   "recall": 0.13392857142857142,
+   "neg_fp": 0.1858108108108108,
+   "per": {
+    "elephant": 0.125,
+    "tiger": 0.05555555555555555,
+    "leopard": 0.16326530612244897
+   },
+   "negfp": {
+    "Television": 4,
+    "Fox": 6,
+    "Goat": 1,
+    "Person": 7,
+    "Deer": 7,
+    "Cattle": 3,
+    "Sheep": 3,
+    "Cat": 6,
+    "Rhinoceros": 1,
+    "Giraffe": 1,
+    "Lion": 5,
+    "Zebra": 1,
+    "Dog": 3,
+    "Horse": 3,
+    "Monkey": 2,
+    "Bear": 1,
+    "Mobile phone": 1
+   },
+   "n": [
+    112,
+    296
+   ]
+  }
+ },
+ "+ zoom re-check (rejected)": {
+  "normal": {
+   "recall": 0.6607142857142857,
+   "neg_fp": 0.06418918918918919,
+   "per": {
+    "elephant": 0.8125,
+    "tiger": 0.2222222222222222,
+    "leopard": 0.6326530612244898
+   },
+   "negfp": {
+    "Cat": 1,
+    "Dog": 2,
+    "Person": 2,
+    "Lion": 1,
+    "Cheetah": 1,
+    "Deer": 1,
+    "Monkey": 2,
+    "Bear": 1,
+    "Fox": 1,
+    "Zebra": 4,
+    "Rhinoceros": 3
+   },
+   "n": [
+    112,
+    296
+   ]
+  },
+  "phone": {
+   "recall": 0.13392857142857142,
+   "neg_fp": 0.21283783783783783,
+   "per": {
+    "elephant": 0.16666666666666666,
+    "tiger": 0.05555555555555555,
+    "leopard": 0.12244897959183673
+   },
+   "negfp": {
+    "Television": 4,
+    "Goat": 1,
+    "Person": 8,
+    "Fox": 7,
+    "Deer": 6,
+    "Cat": 7,
+    "Cattle": 4,
+    "Sheep": 3,
+    "Bear": 2,
+    "Rhinoceros": 1,
+    "Giraffe": 1,
+    "Lion": 7,
+    "Horse": 6,
+    "Zebra": 1,
+    "Dog": 3,
+    "Monkey": 1,
+    "Mobile phone": 1
+   },
+   "n": [
+    112,
+    296
+   ]
+  }
+ },
+ "CHOSEN: + elephant cross-check": {
+  "normal": {
+   "recall": 0.6785714285714286,
+   "neg_fp": 0.09797297297297297,
+   "per": {
+    "elephant": 0.8125,
+    "tiger": 0.2222222222222222,
+    "leopard": 0.673469387755102
+   },
+   "negfp": {
+    "Cat": 3,
+    "Dog": 2,
+    "Person": 2,
+    "Lion": 1,
+    "Cheetah": 1,
+    "Cattle": 1,
+    "Horse": 1,
+    "Monkey": 3,
+    "Bear": 2,
+    "Fox": 2,
+    "Zebra": 4,
+    "Giraffe": 1,
+    "Goat": 1,
+    "Rhinoceros": 5
+   },
+   "n": [
+    112,
+    296
+   ]
+  },
+  "phone": {
+   "recall": 0.15178571428571427,
+   "neg_fp": 0.20945945945945946,
+   "per": {
+    "elephant": 0.16666666666666666,
+    "tiger": 0.05555555555555555,
+    "leopard": 0.16326530612244897
+   },
+   "negfp": {
+    "Television": 4,
+    "Fox": 7,
+    "Goat": 1,
+    "Person": 8,
+    "Deer": 7,
+    "Cattle": 6,
+    "Sheep": 3,
+    "Cat": 6,
+    "Rhinoceros": 1,
+    "Giraffe": 1,
+    "Lion": 6,
+    "Zebra": 1,
+    "Dog": 3,
+    "Horse": 4,
+    "Monkey": 2,
+    "Bear": 1,
+    "Mobile phone": 1
+   },
+   "n": [
+    112,
+    296
+   ]
+  }
+ }
+}

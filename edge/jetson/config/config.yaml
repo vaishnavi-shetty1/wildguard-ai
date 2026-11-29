@@ -1,0 +1,56 @@
+model:
+  path: models/best.engine      # use models/best.onnx to test the pipeline
+  imgsz: 640                    # must match export size
+  conf: 0.10                    # candidate level; final decision is in postfilter
+  iou: 0.45
+  device: 0
+  # Used when the engine has no Ultralytics metadata (trtexec-built engines)
+  class_names:
+    0: Elephant
+    1: Leopard
+    2: Tiger
+
+camera:
+  index: 0                      # CSI sensor-id
+  width: 1280
+  height: 720
+  fps: 15
+
+confirm:
+  need: 4
+  window: 5
+  min_confidence: 0.0           # postfilter already applied per-species thresholds
+
+backend:
+  url: http://10.102.13.93:8000
+  api_key: ""   # from WILDGUARD_API_KEY (/etc/wildguard/edge.env)
+  device_id: jetson-01
+  timeout_sec: 10
+  send_thumbnail: true
+  thumbnail_max_side: 320
+  thumbnail_jpeg_quality: 70
+
+postfilter:
+  thresholds:                   # chosen on held-out eval set (wildguard-docs)
+    elephant: 0.90
+    tiger: 0.75                 # 0.90 would miss ~98% of tigers
+    leopard: 0.80
+  elephant_check:
+    enabled: true
+    model: models/coco_yolov8n.engine
+    conf: 0.35
+    iou: 0.30
+    every_n_frames: 3           # COCO check on every frame halves FPS
+    max_age_s: 0.5
+
+display:
+  show_window: true             # auto-disabled when no DISPLAY is available
+  window_name: WildGuard Jetson
+
+species_map:
+  Elephant: elephant
+  Leopard: leopard
+  Tiger: tiger
+  elephant: elephant
+  leopard: leopard
+  tiger: tiger

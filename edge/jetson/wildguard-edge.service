@@ -1,0 +1,18 @@
+[Unit]
+Description=WildGuard edge detector (CSI camera + TensorRT + backend alerts)
+After=network-online.target docker.service nvargus-daemon.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/wildguard/Desktop/wildlife-animal-detection/wildlife-animal-detection
+ExecStart=/bin/bash /home/wildguard/Desktop/wildlife-animal-detection/wildlife-animal-detection/run_docker.sh
+Restart=always
+RestartSec=5
+# Root-only file (chmod 600) with one line: WILDGUARD_API_KEY=...
+EnvironmentFile=/etc/wildguard/edge.env
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target

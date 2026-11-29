@@ -18,6 +18,26 @@ DEFAULT_IMGSZ = 640
 
 TARGET_SPECIES = ("elephant", "tiger", "leopard")
 
+# Decision rules chosen on a held-out Open Images eval set (normal photos and
+# photos shown on a phone screen); same rules as the Jetson edge postfilter.
+# The model runs at a low candidate confidence, the COCO elephant cross-check
+# may promote a candidate, then each species needs its own minimum confidence.
+CANDIDATE_CONF = 0.10
+ELEPHANT_BOOST = 0.90
+
+
+def _class_thresholds() -> dict:
+    """WILDGUARD_CLASS_THRESHOLDS="elephant=0.9,tiger=0.75,leopard=0.8" overrides the defaults."""
+    out = {"elephant": 0.90, "tiger": 0.75, "leopard": 0.80}
+    raw = (os.getenv("WILDGUARD_CLASS_THRESHOLDS") or "").strip()
+    for part in filter(None, (p.strip() for p in raw.split(","))):
+        try:
+            name, value = part.split("=", 1)
+            out[name.strip().lower()] = float(value)
+        except ValueError:
+            continue
+    return out
+
 # The actual class ordering that best.pt was trained with:
 # {0: 'Elephant', 1: 'Leopard', 2: 'Tiger'}
 # Used to map a species name back to its integer class id when the
@@ -186,7 +206,7 @@ def run_detection(
     start = time.perf_counter()
     results = model.predict(
         image_bgr,
-        conf=conf,
+        conf=min(conf, CANDIDATE_CONF),
         iou=iou,
         imgsz=DEFAULT_IMGSZ,
         verbose=False,
@@ -225,14 +245,14 @@ def run_detection(
 
             # Elephant cross-check: correct best.pt's elephant->tiger/leopard
             # confusion when the COCO model clearly sees an elephant here.
-            if species != "elephant" and elephants:
+            if elephants:
                 best = max(
                     ((_iou(box, eb), ec) for eb, ec in elephants),
                     key=lambda t: t[0],
                 )
                 if best[0] >= VERIFIER_IOU_MATCH:
                     species = "elephant"
-                    confidence = round(max(confidence, float(best[1])), 4)
+                    confidence = round(max(confidence, ELEPHANT_BOOST, float(best[1])), 4)
                     class_id = _species_to_class_id(names, "elephant")
 
             detections.append(
@@ -243,6 +263,12 @@ def run_detection(
                     "bbox": box,
                 }
             )
+
+    thresholds = _class_thresholds()
+    detections = [
+        det for det in detections
+        if det["confidence"] >= max(conf, thresholds.get(det["species"], 1.01))
+    ]
 
     counts: dict[str, int] = {}
     for detection in detections:

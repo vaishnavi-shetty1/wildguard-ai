@@ -1,0 +1,5 @@
+# Run inside the ultralytics Jetson container (Python 3.8).
+# Ultralytics, numpy and OpenCV are already in the image: do NOT upgrade them.
+# Install only these two:
+httpx
+PyYAML
