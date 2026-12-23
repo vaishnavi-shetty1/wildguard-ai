@@ -1,11 +1,84 @@
-.env.example
+# ---------------------------------------------------------------------------
+# Secrets / environment (templates such as .env.example are ignored on purpose)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+
+# ---------------------------------------------------------------------------
+# Local tooling & scratch notes
+# ---------------------------------------------------------------------------
+.xgrok/
+.freebuff/
 AGENTS.md
-.xgrok
-.freebuff
-backend/.env
-backend/.env.example
-backend/ venv
-backend/ venv311
-*.db__pycache__/
-*.pyc
-edge/jetson/models/*.engine
+HANDOVER.md
+poster/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+venv311/
+.venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Node / frontend build output
+# ---------------------------------------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------------------------
+# Databases (local SQLite state must not be committed)
+# ---------------------------------------------------------------------------
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ---------------------------------------------------------------------------
+# Model / inference artifacts (weights built per machine)
+# ---------------------------------------------------------------------------
+*.engine
+*.trt
+*.plan
+runs/
+weights/
+ml/runs/
+
+# ---------------------------------------------------------------------------
+# Logs & captures
+# ---------------------------------------------------------------------------
+logs/
+*.log
+edge/jetson/tests/*.jpg
+
+# ---------------------------------------------------------------------------
+# OS / editor junk
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~

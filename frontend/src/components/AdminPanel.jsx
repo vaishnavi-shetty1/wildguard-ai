@@ -46,7 +46,9 @@ const AdminPanel = ({ currentUser, onNotification }) => {
     return () => { cancelled = true; };
   }, []);
 
-  const smsConnected = Boolean(smsConfigured || smsStatus?.configured);
+  // An API key alone is not a working gateway: a revoked or offline phone means
+  // messages never leave TextBee, so do not show CONNECTED in that case.
+  const smsConnected = Boolean(smsConfigured || smsStatus?.configured) && !smsStatus?.error;
   const gatewayDevice =
     (smsStatus?.devices || []).find((device) => device.online) ||
     (smsStatus?.devices || [])[0] ||

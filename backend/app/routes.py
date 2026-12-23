@@ -926,6 +926,9 @@ async def send_sms(
     db.add(syslog)
     await db.commit()
 
+    if sms_error:
+        raise HTTPException(status_code=502, detail=f"SMS not delivered: {sms_error}")
+
     return [SmsLogOut.model_validate(log) for log in created_logs]
 
 

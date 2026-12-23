@@ -146,39 +146,9 @@ const Login = () => {
         </button>
       </div>
 
-      {/* DEMO LOGIN */}
-      <div className="mt-5 border-t border-slate-200 pt-4">
-        <p className="mb-2 text-center text-xs text-slate-600">
-          Try a demo account — clicking one fills the form.
-        </p>
-
-        <div className="grid grid-cols-2 gap-2">
-
-          <DemoLogin label="Admin" email="admin@wildguard.ai" password="admin123" onSelect={(email, password) => setFormData((current) => ({ ...current, email, password }))}/>
-
-          <DemoLogin label="Operator" email="operator@wildguard.ai" password="operator123" onSelect={(email, password) => setFormData((current) => ({ ...current, email, password}))}/>
-
-          <DemoLogin label="Landowner" email="landowner@wildguard.ai" password="landowner123" onSelect={(email, password) => setFormData((current) => ({ ...current, email, password}))}/>
-
-          <DemoLogin label="Village Head" email="villagehead@wildguard.ai" password="villagehead123" onSelect={(email, password) => setFormData((current) => ({ ...current, email, password}))}/>
-        </div>
-      </div>
     </AuthLayout>
   );
 };
 
-//demo login 
-const DemoLogin = ({label,email,password,onSelect}) => {
-  return (
-    <button type="button" onClick={() => onSelect(email, password)} className="rounded-[10px] border border-slate-200 bg-slate-50 px-2.5 py-2 text-left transition hover:border-emerald-500/40 hover:bg-slate-100">
-      <span className="block text-sm font-semibold text-slate-900">
-        {label}
-      </span>
-      <span className="block truncate text-2xs text-slate-600">
-        {email}
-      </span>
-    </button>
-  );
-};
 
 export default Login;

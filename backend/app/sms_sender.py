@@ -215,6 +215,12 @@ async def send_sms(recipients: list[str], message: str) -> SmsResult:
     if not numbers:
         return SmsResult(ok=False, error="No valid phone numbers to send to")
 
+    # TextBee accepts a batch and queues it even when the gateway phone cannot
+    # receive it (revoked key, offline, no device registered). Check the device
+    # first so a queued-but-undeliverable message is not reported as sent.
+    gateway = await gateway_status()
+    gateway_error = gateway.get("error")
+
     payload = {"recipients": numbers, "message": message}
     if device_id():
         payload["deviceId"] = device_id()
@@ -241,6 +247,14 @@ async def send_sms(recipients: list[str], message: str) -> SmsResult:
         body = None
 
     batch_id = _find_batch_id(body)
+    if gateway_error:
+        logger.error(
+            "TextBee queued SMS to %d recipient(s) (batch %s) but the gateway cannot deliver: %s",
+            len(numbers),
+            batch_id,
+            gateway_error,
+        )
+        return SmsResult(ok=False, batch_id=batch_id, error=gateway_error)
     logger.info("TextBee queued SMS to %d recipient(s) (batch %s)", len(numbers), batch_id)
     return SmsResult(ok=True, batch_id=batch_id)
 

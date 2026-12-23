@@ -603,6 +603,7 @@ const SmsCenter = ({ currentUser, onNotification }) => {
 
     setSending(true);
 
+    let failed = false;
     try {
       const created = await sendSms({
         recipient_ids: mappedRecipients,
@@ -612,15 +613,20 @@ const SmsCenter = ({ currentUser, onNotification }) => {
       const newLogs = (created || []).map(mapSmsLog);
       setLogs((current) => [...newLogs, ...current]);
     } catch (error) {
+      failed = true;
       console.error("Failed to send SMS:", error);
-      alert("Failed to send SMS. Please try again.");
+      alert(error?.message || "Failed to send SMS. Please try again.");
+      // The backend still records the attempt as failed — refresh so it shows.
+      loadSmsLogs();
     }
 
-    setMessage("");
+    if (!failed) {
+      setMessage("");
 
-    setSelectedRecipients(
-      []
-    );
+      setSelectedRecipients(
+        []
+      );
+    }
 
     setSending(false);
 

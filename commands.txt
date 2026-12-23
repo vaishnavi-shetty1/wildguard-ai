@@ -16,7 +16,7 @@ venv311\Scripts\activate
 ip a --JETSON_IP 
 nc -zv <WIFI_IP> 8000  #nc -zv 10.142.121.55 8000 
 curl -v --max-time 10 http://<WIFI_IP>:8000/docs
-
+ip addr show wlan0
 
 -------PC---------
 ipconfig --WIFI_IP
